@@ -1,181 +1,181 @@
 {
-    "$schema":  "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
-    "name":  "tbl0003",
-    "position":  {
-                     "x":  1040,
-                     "y":  100,
-                     "z":  3,
-                     "height":  760,
-                     "width":  560,
-                     "tabOrder":  3
-                 },
-    "visual":  {
-                   "visualType":  "tableEx",
-                   "query":  {
-                                 "queryState":  {
-                                                    "Values":  {
-                                                                   "projections":  [
-                                                                                       {
-                                                                                           "field":  {
-                                                                                                         "Column":  {
-                                                                                                                        "Expression":  {
-                                                                                                                                           "SourceRef":  {
-                                                                                                                                                             "Entity":  "Projects"
-                                                                                                                                                         }
-                                                                                                                                       },
-                                                                                                                        "Property":  "city"
-                                                                                                                    }
-                                                                                                     },
-                                                                                           "queryRef":  "Projects.city",
-                                                                                           "nativeQueryRef":  "city",
-                                                                                           "displayName":  "עיר"
-                                                                                       },
-                                                                                       {
-                                                                                           "field":  {
-                                                                                                         "Measure":  {
-                                                                                                                         "Expression":  {
-                                                                                                                                            "SourceRef":  {
-                                                                                                                                                              "Entity":  "Projects"
-                                                                                                                                                          }
-                                                                                                                                        },
-                                                                                                                         "Property":  "Gap A minus B"
-                                                                                                                     }
-                                                                                                     },
-                                                                                           "queryRef":  "Projects.Gap A minus B",
-                                                                                           "nativeQueryRef":  "Gap A minus B",
-                                                                                           "displayName":  "הפער (₪)"
-                                                                                       },
-                                                                                       {
-                                                                                           "field":  {
-                                                                                                         "Measure":  {
-                                                                                                                         "Expression":  {
-                                                                                                                                            "SourceRef":  {
-                                                                                                                                                              "Entity":  "Projects"
-                                                                                                                                                          }
-                                                                                                                                        },
-                                                                                                                         "Property":  "Break-even Years"
-                                                                                                                     }
-                                                                                                     },
-                                                                                           "queryRef":  "Projects.Break-even Years",
-                                                                                           "nativeQueryRef":  "Break-even Years",
-                                                                                           "displayName":  "עדיף עד (שנים)"
-                                                                                       },
-                                                                                       {
-                                                                                           "field":  {
-                                                                                                         "Measure":  {
-                                                                                                                         "Expression":  {
-                                                                                                                                            "SourceRef":  {
-                                                                                                                                                              "Entity":  "Projects"
-                                                                                                                                                          }
-                                                                                                                                        },
-                                                                                                                         "Property":  "Projects Count"
-                                                                                                                     }
-                                                                                                     },
-                                                                                           "queryRef":  "Projects.Projects Count",
-                                                                                           "nativeQueryRef":  "Projects Count",
-                                                                                           "displayName":  "פרויקטים"
-                                                                                       },
-                                                                                       {
-                                                                                           "field":  {
-                                                                                                         "Measure":  {
-                                                                                                                         "Expression":  {
-                                                                                                                                            "SourceRef":  {
-                                                                                                                                                              "Entity":  "Projects"
-                                                                                                                                                          }
-                                                                                                                                        },
-                                                                                                                         "Property":  "Discount Used"
-                                                                                                                     }
-                                                                                                     },
-                                                                                           "queryRef":  "Projects.Discount Used",
-                                                                                           "nativeQueryRef":  "Discount Used",
-                                                                                           "displayName":  "אחוז ההנחה"
-                                                                                       }
-                                                                                   ]
-                                                               }
-                                                },
-                                 "sortDefinition":  {
-                                                        "sort":  [
-                                                                     {
-                                                                         "field":  {
-                                                                                       "Measure":  {
-                                                                                                       "Expression":  {
-                                                                                                                          "SourceRef":  {
-                                                                                                                                            "Entity":  "Projects"
-                                                                                                                                        }
-                                                                                                                      },
-                                                                                                       "Property":  "Gap A minus B"
-                                                                                                   }
-                                                                                   },
-                                                                         "direction":  "Descending"
-                                                                     }
-                                                                 ],
-                                                        "isDefaultSort":  true
-                                                    }
-                             },
-                   "objects":  {
-                                   "total":  [
-                                                 {
-                                                     "properties":  {
-                                                                        "totals":  {
-                                                                                       "expr":  {
-                                                                                                    "Literal":  {
-                                                                                                                    "Value":  "false"
-                                                                                                                }
-                                                                                                }
-                                                                                   }
-                                                                    }
-                                                 }
-                                             ]
-                               },
-                   "visualContainerObjects":  {
-                                                  "title":  [
-                                                                {
-                                                                    "properties":  {
-                                                                                       "show":  {
-                                                                                                    "expr":  {
-                                                                                                                 "Literal":  {
-                                                                                                                                 "Value":  "true"
-                                                                                                                             }
-                                                                                                             }
-                                                                                                },
-                                                                                       "text":  {
-                                                                                                    "expr":  {
-                                                                                                                 "Literal":  {
-                                                                                                                                 "Value":  "\u0027פירוט לפי עיר\u0027"
-                                                                                                                             }
-                                                                                                             }
-                                                                                                },
-                                                                                       "fontSize":  {
-                                                                                                        "expr":  {
-                                                                                                                     "Literal":  {
-                                                                                                                                     "Value":  "14D"
-                                                                                                                                 }
-                                                                                                                 }
-                                                                                                    },
-                                                                                       "alignment":  {
-                                                                                                         "expr":  {
-                                                                                                                      "Literal":  {
-                                                                                                                                      "Value":  "\u0027right\u0027"
-                                                                                                                                  }
-                                                                                                                  }
-                                                                                                     }
-                                                                                   }
-                                                                }
-                                                            ],
-                                                  "subTitle":  [
-                                                                   {
-                                                                       "properties":  {
-                                                                                          "show":  {
-                                                                                                       "expr":  {
-                                                                                                                    "Literal":  {
-                                                                                                                                    "Value":  "false"
-                                                                                                                                }
-                                                                                                                }
-                                                                                                   }
-                                                                                      }
-                                                                   }
-                                                               ]
-                                              },
-                   "drillFilterOtherVisuals":  true
-               }
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "tbl0003",
+  "position": {
+    "x": 1040,
+    "y": 100,
+    "z": 3,
+    "height": 760,
+    "width": 560,
+    "tabOrder": 3
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Projects"
+                    }
+                  },
+                  "Property": "city"
+                }
+              },
+              "queryRef": "Projects.city",
+              "nativeQueryRef": "city",
+              "displayName": "עיר"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Projects"
+                    }
+                  },
+                  "Property": "Gap A minus B"
+                }
+              },
+              "queryRef": "Projects.Gap A minus B",
+              "nativeQueryRef": "Gap A minus B",
+              "displayName": "הפער (₪)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Projects"
+                    }
+                  },
+                  "Property": "Break-even Years"
+                }
+              },
+              "queryRef": "Projects.Break-even Years",
+              "nativeQueryRef": "Break-even Years",
+              "displayName": "עדיף עד (שנים)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Projects"
+                    }
+                  },
+                  "Property": "Projects Count"
+                }
+              },
+              "queryRef": "Projects.Projects Count",
+              "nativeQueryRef": "Projects Count",
+              "displayName": "פרויקטים"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Projects"
+                    }
+                  },
+                  "Property": "Discount Used"
+                }
+              },
+              "queryRef": "Projects.Discount Used",
+              "nativeQueryRef": "Discount Used",
+              "displayName": "אחוז ההנחה"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Projects"
+                  }
+                },
+                "Property": "Gap A minus B"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'פירוט לפי עיר'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "14D"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'right'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
 }

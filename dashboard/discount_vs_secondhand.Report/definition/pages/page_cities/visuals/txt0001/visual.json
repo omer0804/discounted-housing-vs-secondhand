@@ -1,49 +1,49 @@
 {
-    "$schema":  "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
-    "name":  "txt0001",
-    "position":  {
-                     "x":  20,
-                     "y":  10,
-                     "z":  1,
-                     "height":  80,
-                     "width":  1580,
-                     "tabOrder":  1
-                 },
-    "visual":  {
-                   "visualType":  "textbox",
-                   "objects":  {
-                                   "general":  [
-                                                   {
-                                                       "properties":  {
-                                                                          "paragraphs":  [
-                                                                                             {
-                                                                                                 "textRuns":  [
-                                                                                                                  {
-                                                                                                                      "value":  "‏דירה בהנחה או יד שנייה? הפער בהון הנקי ביום המסירה, לפי עיר‏",
-                                                                                                                      "textStyle":  {
-                                                                                                                                        "fontSize":  "20pt",
-                                                                                                                                        "fontWeight":  "bold"
-                                                                                                                                    }
-                                                                                                                  }
-                                                                                                              ],
-                                                                                                 "horizontalTextAlignment":  "right"
-                                                                                             },
-                                                                                             {
-                                                                                                 "textRuns":  [
-                                                                                                                  {
-                                                                                                                      "value":  "‏מחיר למשתכן, הגרלות 2016–2020. ירוק: עדיף לחכות לדירה בהנחה. כתום: עדיף לקנות יד שנייה. אפור: יד שנייה לא אפשרית בתקציב.‏",
-                                                                                                                      "textStyle":  {
-                                                                                                                                        "fontSize":  "11pt"
-                                                                                                                                    }
-                                                                                                                  }
-                                                                                                              ],
-                                                                                                 "horizontalTextAlignment":  "right"
-                                                                                             }
-                                                                                         ]
-                                                                      }
-                                                   }
-                                               ]
-                               },
-                   "drillFilterOtherVisuals":  true
-               }
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "txt0001",
+  "position": {
+    "x": 20,
+    "y": 10,
+    "z": 1,
+    "height": 80,
+    "width": 1580,
+    "tabOrder": 1
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "‏דירה בהנחה או יד שנייה? הפער בהון הנקי ביום המסירה, לפי עיר‏",
+                    "textStyle": {
+                      "fontSize": "20pt",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "right"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "‏מחיר למשתכן, הגרלות 2016–2020. ירוק: עדיף לחכות לדירה בהנחה. כתום: עדיף לקנות יד שנייה. אפור: יד שנייה לא אפשרית בתקציב.‏",
+                    "textStyle": {
+                      "fontSize": "11pt"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "right"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
 }

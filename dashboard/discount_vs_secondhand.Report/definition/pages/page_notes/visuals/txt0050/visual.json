@@ -1,172 +1,172 @@
 {
-    "$schema":  "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
-    "name":  "txt0050",
-    "position":  {
-                     "x":  40,
-                     "y":  20,
-                     "z":  1,
-                     "height":  1040,
-                     "width":  1840,
-                     "tabOrder":  1
-                 },
-    "visual":  {
-                   "visualType":  "textbox",
-                   "objects":  {
-                                   "general":  [
-                                                   {
-                                                       "properties":  {
-                                                                          "paragraphs":  [
-                                                                                             {
-                                                                                                 "textRuns":  [
-                                                                                                                  {
-                                                                                                                      "value":  "‏שיטה‏",
-                                                                                                                      "textStyle":  {
-                                                                                                                                        "fontSize":  "20pt",
-                                                                                                                                        "fontWeight":  "bold"
-                                                                                                                                    }
-                                                                                                                  }
-                                                                                                              ],
-                                                                                                 "horizontalTextAlignment":  "right"
-                                                                                             },
-                                                                                             {
-                                                                                                 "textRuns":  [
-                                                                                                                  {
-                                                                                                                      "value":  "‏המדד: ההון הנקי ביום מסירת הדירה בהנחה = שווי הדירה, פחות יתרת המשכנתא, פחות הוצאות שלא חוזרות (שכירות, ריבית, מס רכישה). אותו תקציב חודשי בשני המסלולים; מה שלא הוצא נחסך.‏",
-                                                                                                                      "textStyle":  {
-                                                                                                                                        "fontSize":  "15pt"
-                                                                                                                                    }
-                                                                                                                  }
-                                                                                                              ],
-                                                                                                 "horizontalTextAlignment":  "right"
-                                                                                             },
-                                                                                             {
-                                                                                                 "textRuns":  [
-                                                                                                                  {
-                                                                                                                      "value":  "‏דירה בהנחה: 27% ביום ההגרלה, 63% בתשלומים שווים לאורך שנות הבנייה, 10% במסירה, כל תשלום מוצמד למדד תשומות הבנייה. קודם הון עצמי, אחר כך משכנתא. בזמן ההמתנה משלמים שכירות.‏",
-                                                                                                                      "textStyle":  {
-                                                                                                                                        "fontSize":  "15pt"
-                                                                                                                                    }
-                                                                                                                  }
-                                                                                                              ],
-                                                                                                 "horizontalTextAlignment":  "right"
-                                                                                             },
-                                                                                             {
-                                                                                                 "textRuns":  [
-                                                                                                                  {
-                                                                                                                      "value":  "‏יד שנייה: קונים ביום ההגרלה בשווי השוק (מחיר הקנייה חלקי 1 פחות ההנחה). שני המסלולים עולים בערכם לפי קצב עליית המחירים בעיר, מעסקאות יד שנייה בבניינים בני 2 עד 15 שנה.‏",
-                                                                                                                      "textStyle":  {
-                                                                                                                                        "fontSize":  "15pt"
-                                                                                                                                    }
-                                                                                                                  }
-                                                                                                              ],
-                                                                                                 "horizontalTextAlignment":  "right"
-                                                                                             },
-                                                                                             {
-                                                                                                 "textRuns":  [
-                                                                                                                  {
-                                                                                                                      "value":  "‏משכנתא: ריבית ממוצעת לא צמודה של בנק ישראל בכל שנה, 30 שנה, שפיצר. מסלול שבו ההחזר החודשי גבוה מהתקציב, או שהמימון מעל 75%, מסומן כלא אפשרי.‏",
-                                                                                                                      "textStyle":  {
-                                                                                                                                        "fontSize":  "15pt"
-                                                                                                                                    }
-                                                                                                                  }
-                                                                                                              ],
-                                                                                                 "horizontalTextAlignment":  "right"
-                                                                                             },
-                                                                                             {
-                                                                                                 "textRuns":  [
-                                                                                                                  {
-                                                                                                                      "value":  "‏אחוז ההנחה‏",
-                                                                                                                      "textStyle":  {
-                                                                                                                                        "fontSize":  "20pt",
-                                                                                                                                        "fontWeight":  "bold"
-                                                                                                                                    }
-                                                                                                                  }
-                                                                                                              ],
-                                                                                                 "horizontalTextAlignment":  "right"
-                                                                                             },
-                                                                                             {
-                                                                                                 "textRuns":  [
-                                                                                                                  {
-                                                                                                                      "value":  "‏זה הפרמטר שהכי משפיע על התוצאה. ברירת המחדל 29%: מכירות לזוכים מול מכירות בשוק החופשי באותם מגרשים ובאותה שנה (גוש וחלקה ממכרזי רמ\"י), חציון של 18 השוואות, טווח סביר 26%–31% לפי בדיקת רגישות, פיזור בין פרויקטים 10%–56%.‏",
-                                                                                                                      "textStyle":  {
-                                                                                                                                        "fontSize":  "15pt"
-                                                                                                                                    }
-                                                                                                                  }
-                                                                                                              ],
-                                                                                                 "horizontalTextAlignment":  "right"
-                                                                                             },
-                                                                                             {
-                                                                                                 "textRuns":  [
-                                                                                                                  {
-                                                                                                                      "value":  "‏חלופות: שמרני 21% (ממוצע לפי מרכז המחקר של הכנסת, 2017). גבול עליון: מחיר הקנייה מול חציון היד השנייה בעיר (מנופח, כי הפרויקטים בשולי העיר ובמפרט בסיסי). ידני: כל ערך בין 10% ל-50%.‏",
-                                                                                                                      "textStyle":  {
-                                                                                                                                        "fontSize":  "15pt"
-                                                                                                                                    }
-                                                                                                                  }
-                                                                                                              ],
-                                                                                                 "horizontalTextAlignment":  "right"
-                                                                                             },
-                                                                                             {
-                                                                                                 "textRuns":  [
-                                                                                                                  {
-                                                                                                                      "value":  "‏הסתייגויות‏",
-                                                                                                                      "textStyle":  {
-                                                                                                                                        "fontSize":  "20pt",
-                                                                                                                                        "fontWeight":  "bold"
-                                                                                                                                    }
-                                                                                                                  }
-                                                                                                              ],
-                                                                                                 "horizontalTextAlignment":  "right"
-                                                                                             },
-                                                                                             {
-                                                                                                 "textRuns":  [
-                                                                                                                  {
-                                                                                                                      "value":  "‏רטרואקטיבי ולא חיזוי. שנות ההמתנה הן קלט, כי אין מועדי מסירה בפועל. השכירות זהה בכל הערים (המשתמש קובע). ההון העצמי לא מניב תשואה. בלי עמלות. בלי גרייס במשכנתא.‏",
-                                                                                                                      "textStyle":  {
-                                                                                                                                        "fontSize":  "15pt"
-                                                                                                                                    }
-                                                                                                                  }
-                                                                                                              ],
-                                                                                                 "horizontalTextAlignment":  "right"
-                                                                                             },
-                                                                                             {
-                                                                                                 "textRuns":  [
-                                                                                                                  {
-                                                                                                                      "value":  "‏יד שנייה בעיר אחרת: המחיר ביום ההגרלה הוא שווי השוק של הדירה בהנחה, כפול היחס בין חציוני היד השנייה בשתי הערים, והוא עולה לפי קצב העלייה בעיר האחרת. מוצגות רק ערים ברדיוס שנבחר מעיר המגורים (קו אווירי בין מרכזי היישובים, קובץ היישובים של הלמ\"ס). השכירות זהה, וההחלטה היא גם על מקום מגורים (עבודה, משפחה).‏",
-                                                                                                                      "textStyle":  {
-                                                                                                                                        "fontSize":  "15pt"
-                                                                                                                                    }
-                                                                                                                  }
-                                                                                                              ],
-                                                                                                 "horizontalTextAlignment":  "right"
-                                                                                             },
-                                                                                             {
-                                                                                                 "textRuns":  [
-                                                                                                                  {
-                                                                                                                      "value":  "‏רק ערים עם לפחות 30 עסקאות יד שנייה בכל שנה מההגרלה ועד 2024 (433 מתוך 725 פרויקטים). ערי פריפריה רבות בחוץ. קובץ העסקאות הממשלתי מכסה רק חלק מהעסקאות. נתונים עד 2024.‏",
-                                                                                                                      "textStyle":  {
-                                                                                                                                        "fontSize":  "15pt"
-                                                                                                                                    }
-                                                                                                                  }
-                                                                                                              ],
-                                                                                                 "horizontalTextAlignment":  "right"
-                                                                                             },
-                                                                                             {
-                                                                                                 "textRuns":  [
-                                                                                                                  {
-                                                                                                                      "value":  "‏מקורות: מאגר עסקאות הנדל\"ן הממשלתי, אתר ההגרלות של משרד השיכון, אתר המכרזים של רמ\"י, הלמ\"ס (מדד תשומות הבנייה), בנק ישראל (ריבית), רשות המסים (מס רכישה).‏",
-                                                                                                                      "textStyle":  {
-                                                                                                                                        "fontSize":  "10pt"
-                                                                                                                                    }
-                                                                                                                  }
-                                                                                                              ],
-                                                                                                 "horizontalTextAlignment":  "right"
-                                                                                             }
-                                                                                         ]
-                                                                      }
-                                                   }
-                                               ]
-                               },
-                   "drillFilterOtherVisuals":  true
-               }
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "txt0050",
+  "position": {
+    "x": 40,
+    "y": 20,
+    "z": 1,
+    "height": 1040,
+    "width": 1840,
+    "tabOrder": 1
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "‏שיטה‏",
+                    "textStyle": {
+                      "fontSize": "20pt",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "right"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "‏המדד: ההון הנקי ביום מסירת הדירה בהנחה = שווי הדירה, פחות יתרת המשכנתא, פחות הוצאות שלא חוזרות (שכירות, ריבית, מס רכישה). אותו תקציב חודשי בשני המסלולים; מה שלא הוצא נחסך.‏",
+                    "textStyle": {
+                      "fontSize": "15pt"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "right"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "‏דירה בהנחה: 27% ביום ההגרלה, 63% בתשלומים שווים לאורך שנות הבנייה, 10% במסירה, כל תשלום מוצמד למדד תשומות הבנייה. קודם הון עצמי, אחר כך משכנתא. בזמן ההמתנה משלמים שכירות.‏",
+                    "textStyle": {
+                      "fontSize": "15pt"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "right"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "‏יד שנייה: קונים ביום ההגרלה בשווי השוק (מחיר הקנייה חלקי 1 פחות ההנחה). שני המסלולים עולים בערכם לפי קצב עליית המחירים בעיר, מעסקאות יד שנייה בבניינים בני 2 עד 15 שנה.‏",
+                    "textStyle": {
+                      "fontSize": "15pt"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "right"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "‏משכנתא: ריבית ממוצעת לא צמודה של בנק ישראל בכל שנה, 30 שנה, שפיצר. מסלול שבו ההחזר החודשי גבוה מהתקציב, או שהמימון מעל 75%, מסומן כלא אפשרי.‏",
+                    "textStyle": {
+                      "fontSize": "15pt"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "right"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "‏אחוז ההנחה‏",
+                    "textStyle": {
+                      "fontSize": "20pt",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "right"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "‏זה הפרמטר שהכי משפיע על התוצאה. ברירת המחדל 29%: מכירות לזוכים מול מכירות בשוק החופשי באותם מגרשים ובאותה שנה (גוש וחלקה ממכרזי רמ\"י), חציון של 18 השוואות, טווח סביר 26%–31% לפי בדיקת רגישות, פיזור בין פרויקטים 10%–56%.‏",
+                    "textStyle": {
+                      "fontSize": "15pt"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "right"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "‏חלופות: שמרני 21% (ממוצע לפי מרכז המחקר של הכנסת, 2017). גבול עליון: מחיר הקנייה מול חציון היד השנייה בעיר (מנופח, כי הפרויקטים בשולי העיר ובמפרט בסיסי). ידני: כל ערך בין 10% ל-50%.‏",
+                    "textStyle": {
+                      "fontSize": "15pt"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "right"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "‏הסתייגויות‏",
+                    "textStyle": {
+                      "fontSize": "20pt",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "right"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "‏רטרואקטיבי ולא חיזוי. שנות ההמתנה הן קלט, כי אין מועדי מסירה בפועל. השכירות זהה בכל הערים (המשתמש קובע). ההון העצמי לא מניב תשואה. בלי עמלות. בלי גרייס במשכנתא.‏",
+                    "textStyle": {
+                      "fontSize": "15pt"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "right"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "‏יד שנייה בעיר אחרת: המחיר ביום ההגרלה הוא שווי השוק של הדירה בהנחה, כפול היחס בין חציוני היד השנייה בשתי הערים, והוא עולה לפי קצב העלייה בעיר האחרת. מוצגות רק ערים ברדיוס שנבחר מעיר המגורים (קו אווירי בין מרכזי היישובים, קובץ היישובים של הלמ\"ס). השכירות זהה, וההחלטה היא גם על מקום מגורים (עבודה, משפחה).‏",
+                    "textStyle": {
+                      "fontSize": "15pt"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "right"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "‏רק ערים עם לפחות 30 עסקאות יד שנייה בכל שנה מההגרלה ועד 2024 (433 מתוך 725 פרויקטים). ערי פריפריה רבות בחוץ. קובץ העסקאות הממשלתי מכסה רק חלק מהעסקאות. נתונים עד 2024.‏",
+                    "textStyle": {
+                      "fontSize": "15pt"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "right"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "‏מקורות: מאגר עסקאות הנדל\"ן הממשלתי, אתר ההגרלות של משרד השיכון, אתר המכרזים של רמ\"י, הלמ\"ס (מדד תשומות הבנייה), בנק ישראל (ריבית), רשות המסים (מס רכישה).‏",
+                    "textStyle": {
+                      "fontSize": "10pt"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "right"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
 }

@@ -10,3 +10,6 @@ dashboard/discounted_vs_secondhand.pbix
 
 # Office lock files
 ~$*
+
+# Binary copy saved for upload to the Power BI service
+dashboard/*_web.pbix
