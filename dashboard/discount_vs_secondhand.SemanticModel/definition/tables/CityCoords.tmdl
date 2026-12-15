@@ -1,0 +1,33 @@
+/// City centre coordinates (WGS84) from the CBS localities file 2023, converted from ITM. Source: data/raw/city_coordinates_2026-12-15.csv
+table CityCoords
+	lineageTag: f48b4e6a-8f99-417d-8472-df1613e3eb15
+
+	column city_name
+		dataType: string
+		lineageTag: 09b2b449-ce33-4b99-8a86-a52eab075390
+		summarizeBy: none
+		sourceColumn: city_name
+
+	column lat
+		dataType: double
+		lineageTag: ea18dcb8-7885-4bc5-9be8-33348725f046
+		summarizeBy: none
+		sourceColumn: lat
+
+	column lon
+		dataType: double
+		lineageTag: 6ed1b399-bec8-4c06-b004-a3172c8bdb4b
+		summarizeBy: none
+		sourceColumn: lon
+
+	partition CityCoords = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\omer0\OneDrive\Desktop\Real-estate-data-analysis\data\raw\city_coordinates_2026-12-15.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Kept = Table.SelectColumns(Promoted, {"city_name", "lat", "lon"}),
+				    Typed = Table.TransformColumnTypes(Kept, {{"city_name", type text}, {"lat", type number}, {"lon", type number}}, "en-US")
+				in
+				    Typed
+

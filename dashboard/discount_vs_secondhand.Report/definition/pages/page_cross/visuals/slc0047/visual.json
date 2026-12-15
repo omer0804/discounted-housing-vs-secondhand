@@ -1,0 +1,163 @@
+{
+    "$schema":  "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+    "name":  "slc0047",
+    "position":  {
+                     "x":  1620,
+                     "y":  490,
+                     "z":  105,
+                     "height":  95,
+                     "width":  285,
+                     "tabOrder":  105
+                 },
+    "visual":  {
+                   "visualType":  "slicer",
+                   "query":  {
+                                 "queryState":  {
+                                                    "Values":  {
+                                                                   "projections":  [
+                                                                                       {
+                                                                                           "field":  {
+                                                                                                         "Column":  {
+                                                                                                                        "Expression":  {
+                                                                                                                                           "SourceRef":  {
+                                                                                                                                                             "Entity":  "WaitYears"
+                                                                                                                                                         }
+                                                                                                                                       },
+                                                                                                                        "Property":  "WaitYears"
+                                                                                                                    }
+                                                                                                     },
+                                                                                           "queryRef":  "WaitYears.WaitYears",
+                                                                                           "nativeQueryRef":  "WaitYears",
+                                                                                           "active":  true
+                                                                                       }
+                                                                                   ]
+                                                               }
+                                                }
+                             },
+                   "objects":  {
+                                   "data":  [
+                                                {
+                                                    "properties":  {
+                                                                       "numericStart":  {
+                                                                                            "expr":  {
+                                                                                                         "Literal":  {
+                                                                                                                         "Value":  "4D"
+                                                                                                                     }
+                                                                                                     }
+                                                                                        }
+                                                                   }
+                                                }
+                                            ],
+                                   "general":  [
+                                                   {
+                                                       "properties":  {
+                                                                          "filter":  {
+                                                                                         "filter":  {
+                                                                                                        "Version":  2,
+                                                                                                        "From":  [
+                                                                                                                     {
+                                                                                                                         "Name":  "s",
+                                                                                                                         "Entity":  "WaitYears",
+                                                                                                                         "Type":  0
+                                                                                                                     }
+                                                                                                                 ],
+                                                                                                        "Where":  [
+                                                                                                                      {
+                                                                                                                          "Condition":  {
+                                                                                                                                            "Comparison":  {
+                                                                                                                                                               "ComparisonKind":  0,
+                                                                                                                                                               "Left":  {
+                                                                                                                                                                            "Column":  {
+                                                                                                                                                                                           "Expression":  {
+                                                                                                                                                                                                              "SourceRef":  {
+                                                                                                                                                                                                                                "Source":  "s"
+                                                                                                                                                                                                                            }
+                                                                                                                                                                                                          },
+                                                                                                                                                                                           "Property":  "WaitYears"
+                                                                                                                                                                                       }
+                                                                                                                                                                        },
+                                                                                                                                                               "Right":  {
+                                                                                                                                                                             "Literal":  {
+                                                                                                                                                                                             "Value":  "4D"
+                                                                                                                                                                                         }
+                                                                                                                                                                         }
+                                                                                                                                                           }
+                                                                                                                                        }
+                                                                                                                      }
+                                                                                                                  ]
+                                                                                                    }
+                                                                                     }
+                                                                      }
+                                                   }
+                                               ],
+                                   "header":  [
+                                                  {
+                                                      "properties":  {
+                                                                         "show":  {
+                                                                                      "expr":  {
+                                                                                                   "Literal":  {
+                                                                                                                   "Value":  "false"
+                                                                                                               }
+                                                                                               }
+                                                                                  }
+                                                                     }
+                                                  }
+                                              ]
+                               },
+                   "visualContainerObjects":  {
+                                                  "title":  [
+                                                                {
+                                                                    "properties":  {
+                                                                                       "show":  {
+                                                                                                    "expr":  {
+                                                                                                                 "Literal":  {
+                                                                                                                                 "Value":  "true"
+                                                                                                                             }
+                                                                                                             }
+                                                                                                },
+                                                                                       "text":  {
+                                                                                                    "expr":  {
+                                                                                                                 "Literal":  {
+                                                                                                                                 "Value":  "\u0027שנות המתנה\u0027"
+                                                                                                                             }
+                                                                                                             }
+                                                                                                },
+                                                                                       "fontSize":  {
+                                                                                                        "expr":  {
+                                                                                                                     "Literal":  {
+                                                                                                                                     "Value":  "11D"
+                                                                                                                                 }
+                                                                                                                 }
+                                                                                                    },
+                                                                                       "alignment":  {
+                                                                                                         "expr":  {
+                                                                                                                      "Literal":  {
+                                                                                                                                      "Value":  "\u0027right\u0027"
+                                                                                                                                  }
+                                                                                                                  }
+                                                                                                     }
+                                                                                   }
+                                                                }
+                                                            ],
+                                                  "subTitle":  [
+                                                                   {
+                                                                       "properties":  {
+                                                                                          "show":  {
+                                                                                                       "expr":  {
+                                                                                                                    "Literal":  {
+                                                                                                                                    "Value":  "false"
+                                                                                                                                }
+                                                                                                                }
+                                                                                                   }
+                                                                                      }
+                                                                   }
+                                                               ]
+                                              },
+                   "drillFilterOtherVisuals":  true,
+                   "syncGroup":  {
+                                     "groupName":  "wait",
+                                     "fieldChanges":  true,
+                                     "filterChanges":  true
+                                 }
+               }
+}

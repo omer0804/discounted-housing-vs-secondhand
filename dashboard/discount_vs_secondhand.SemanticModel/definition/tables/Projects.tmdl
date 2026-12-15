@@ -1,0 +1,616 @@
+table Projects
+	lineageTag: e7406459-0177-4c11-b7a8-9e4cb3cb9dcb
+
+	/// Lottery year of the selected cohort (blank if more than one year is selected)
+	measure Y0 = SELECTEDVALUE ( Projects[lottery_year] )
+		formatString: 0
+		displayFolder: 1 Inputs
+		lineageTag: 3fb448a9-98dc-4ac2-b0a2-80e31bb6f44a
+
+	/// Selected city (blank if more than one)
+	measure 'Selected City' = SELECTEDVALUE ( Projects[city] )
+		displayFolder: 1 Inputs
+		lineageTag: 2905a2cf-30f8-4c7c-a448-ce31e0d702eb
+
+	/// Waiting years: the WaitAxis value on the gap-by-years chart, else the WaitYears slider
+	measure W =
+			IF (
+			    ISFILTERED ( WaitAxis[Wait Years] ) && HASONEVALUE ( WaitAxis[Wait Years] ),
+			    VALUES ( WaitAxis[Wait Years] ),
+			    [WaitYears Value]
+			)
+		formatString: 0
+		displayFolder: 1 Inputs
+		lineageTag: 69c6f899-282d-4fe4-903f-07b1df82c93a
+
+	/// Yearly rent growth (default: medium, 4%)
+	measure 'Rent Rate' = SELECTEDVALUE ( RentGrowth[rate], 0.04 )
+		formatString: 0%
+		displayFolder: 1 Inputs
+		lineageTag: 541c42ea-e33d-404a-bb2a-71a18cd0f4c3
+
+	measure 'Projects Count' = COUNTROWS ( Projects )
+		formatString: #,0
+		displayFolder: 1 Inputs
+		lineageTag: 9f4898da-599b-4add-a381-c8e2659efef0
+
+	/// One city, one lottery year, and price data up to the delivery year (2024 is the last year)
+	measure 'Data OK' =
+			VAR y = [Y0]
+			RETURN NOT ISBLANK ( y ) && NOT ISBLANK ( [Selected City] ) && y + [W] <= 2024
+		displayFolder: 1 Inputs
+		lineageTag: 529e2c74-0f71-476e-8afa-d19e121c96d7
+
+	/// Largest waiting period the price data covers for the selected cohort
+	measure 'Max W With Data' =
+			VAR y = [Y0]
+			RETURN IF ( NOT ISBLANK ( y ), MIN ( 7, 2024 - y ) )
+		formatString: 0
+		displayFolder: 1 Inputs
+		lineageTag: fd3476ba-e68a-46db-921e-32e380909602
+
+	/// Discounted apartment price on the lottery date: average purchase price per sqm (site price + VAT + indexation to the lottery) x apartment size
+	measure P0 = AVERAGE ( Projects[purchase_price_per_sqm] ) * [AptSize Value]
+		formatString: #,0
+		displayFolder: 2 Prices
+		lineageTag: 10035352-9076-4965-92da-8db2a785eb94
+
+	measure Grant = AVERAGE ( Projects[grant_nis] )
+		formatString: #,0
+		displayFolder: 2 Prices
+		lineageTag: b6675fb0-47d2-415b-8054-b67739bdfd10
+
+	/// Market value on the lottery date = P0 / (1 - discount). Also the price of the second-hand alternative.
+	measure V0 = [P0] / ( 1 - [Discount Used] )
+		formatString: #,0
+		displayFolder: 2 Prices
+		lineageTag: fbdc1d51-4a9e-4cc3-ac2a-6e1477bfa4c0
+
+	/// Market value on delivery: V0 grown by the city's yearly change in median price per sqm, years Y0+1 to Y0+W
+	measure VW =
+			VAR y = [Y0]
+			VAR c = [Selected City]
+			VAR w = [W]
+			VAR growth =
+			    PRODUCTX (
+			        FILTER (
+			            ALL ( PriceGrowth ),
+			            PriceGrowth[city_name] = c
+			                && PriceGrowth[Year] > y
+			                && PriceGrowth[Year] <= y + w
+			        ),
+			        1 + PriceGrowth[hetzion_change_percentage] / 100
+			    )
+			RETURN IF ( [Data OK], [V0] * growth )
+		formatString: #,0
+		displayFolder: 2 Prices
+		lineageTag: 61345fe0-8764-470b-b475-5792a986e1d7
+
+	/// Purchase tax on the discounted apartment (single-apartment brackets valid in the lottery year)
+	measure 'Tax A' =
+			VAR price = [P0]
+			VAR dt = DATE ( [Y0], 7, 1 )
+			RETURN
+			    SUMX (
+			        FILTER ( ALL ( TaxBrackets ), TaxBrackets[valid_from] <= dt && TaxBrackets[valid_to] >= dt ),
+			        VAR hi = IF ( ISBLANK ( TaxBrackets[bracket_to_nis] ), price, MIN ( price, TaxBrackets[bracket_to_nis] ) )
+			        RETURN MAX ( 0, hi - TaxBrackets[bracket_from_nis] ) * TaxBrackets[rate_pct] / 100
+			    )
+		formatString: #,0
+		displayFolder: 2 Prices
+		lineageTag: 43764c31-2ba8-48a9-884f-bff6404a14d3
+
+	/// Purchase tax on the second-hand apartment (price V0)
+	measure 'Tax B' =
+			VAR price = [V0 B]
+			VAR dt = DATE ( [Y0], 7, 1 )
+			RETURN
+			    SUMX (
+			        FILTER ( ALL ( TaxBrackets ), TaxBrackets[valid_from] <= dt && TaxBrackets[valid_to] >= dt ),
+			        VAR hi = IF ( ISBLANK ( TaxBrackets[bracket_to_nis] ), price, MIN ( price, TaxBrackets[bracket_to_nis] ) )
+			        RETURN MAX ( 0, hi - TaxBrackets[bracket_from_nis] ) * TaxBrackets[rate_pct] / 100
+			    )
+		formatString: #,0
+		displayFolder: 2 Prices
+		lineageTag: 3d689c32-cf2c-4df3-a238-4b14d312d572
+
+	/// Path B, second-hand now: net worth on the delivery date = value - mortgage balance + unused equity + savings (12*M per year minus mortgage payments). Blank if not feasible (loan above 75% of value, or a monthly payment above M) or no data.
+	measure 'NW B' =
+			VAR y = [Y0]
+			VAR w = [W]
+			VAR E = [Equity Value]
+			VAR M = [MonthlyPayment Value]
+			VAR V0 = [V0 B]
+			-- yearly mortgage factors: rate of year y+t, 30-year term from the lottery
+			VAR Yrs1 =
+			    ADDCOLUMNS (
+			        GENERATESERIES ( 1, w, 1 ),
+			        "@i", LOOKUPVALUE ( Rates[average_rate], Rates[Year], y + [Value] ) / 1200,
+			        "@n", 360 - 12 * ( [Value] - 1 )
+			    )
+			VAR Yrs2 = ADDCOLUMNS ( Yrs1, "@pm", [@i] / ( 1 - ( 1 + [@i] ) ^ ( - [@n] ) ), "@q", ( 1 + [@i] ) ^ 12 )
+			-- @k: balance at year end per 1 NIS at year start; @a: yearly payments per 1 NIS
+			VAR Yrs = ADDCOLUMNS ( Yrs2, "@k", [@q] - [@pm] * ( [@q] - 1 ) / [@i], "@a", 12 * [@pm] )
+			VAR need0 = V0 + [Tax B]
+			VAR L = MAX ( 0, need0 - E )
+			VAR Cash = MAX ( 0, E - need0 )
+			VAR WithBal =
+			    ADDCOLUMNS (
+			        Yrs,
+			        "@B", VAR s = [Value] RETURN L * COALESCE ( PRODUCTX ( FILTER ( Yrs, [Value] < s ), [@k] ), 1 )
+			    )
+			VAR Bend = L * PRODUCTX ( Yrs, [@k] )
+			VAR Payments = SUMX ( WithBal, [@a] * [@B] )
+			VAR MaxMonthly = MAXX ( WithBal, [@a] * [@B] / 12 )
+			VAR Savings = 12 * M * w - Payments
+			VAR Feasible = L <= 0.75 * V0 && MaxMonthly <= M
+			RETURN IF ( [Data OK] && [B City OK] && Feasible, [VW B] - Bend + Cash + Savings )
+		formatString: #,0
+		displayFolder: 3 Net worth
+		lineageTag: 774ad617-3410-4de0-882b-2d21c8c2b9d5
+
+	/// Path A, discounted apartment: 27% (minus grant, plus purchase tax) on the lottery, 63% in equal yearly payments, 10% on delivery; payments indexed to the construction input index; equity first, then mortgage draws repaid from the next month. Net worth on delivery = value - mortgage balance + unused equity + savings (12*M per year minus rent and mortgage payments). Blank if not feasible or no data.
+	measure 'NW A' =
+			VAR y = [Y0]
+			VAR w = [W]
+			VAR E = [Equity Value]
+			VAR M = [MonthlyPayment Value]
+			VAR R = [Rent Value]
+			VAR g = [Rent Rate]
+			VAR P0 = [P0]
+			VAR idx0 = LOOKUPVALUE ( ConstructionIndex[avg_index], ConstructionIndex[Year], y )
+			VAR idxW = LOOKUPVALUE ( ConstructionIndex[avg_index], ConstructionIndex[Year], y + w )
+			VAR Yrs1 =
+			    ADDCOLUMNS (
+			        GENERATESERIES ( 1, w, 1 ),
+			        "@i", LOOKUPVALUE ( Rates[average_rate], Rates[Year], y + [Value] ) / 1200,
+			        "@n", 360 - 12 * ( [Value] - 1 ),
+			        "@idx", LOOKUPVALUE ( ConstructionIndex[avg_index], ConstructionIndex[Year], y + [Value] )
+			    )
+			VAR Yrs2 = ADDCOLUMNS ( Yrs1, "@pm", [@i] / ( 1 - ( 1 + [@i] ) ^ ( - [@n] ) ), "@q", ( 1 + [@i] ) ^ 12 )
+			VAR Yrs3 =
+			    ADDCOLUMNS (
+			        Yrs2,
+			        "@k", [@q] - [@pm] * ( [@q] - 1 ) / [@i],
+			        "@a", 12 * [@pm],
+			        "@flow", 0.63 * P0 / w * [@idx] / idx0
+			    )
+			-- cash needed so far: payment on signing, then the yearly payments up to year t
+			VAR pay0 = 0.27 * P0 - [Grant] + [Tax A]
+			VAR Cum =
+			    ADDCOLUMNS ( Yrs3, "@cn", VAR t = [Value] RETURN pay0 + SUMX ( FILTER ( Yrs3, [Value] <= t ), [@flow] ) )
+			-- equity first: cumulative mortgage drawn = cash needed above equity
+			VAR WithCum = ADDCOLUMNS ( Cum, "@cumDraw", MAX ( 0, [@cn] - E ) )
+			VAR Draws =
+			    ADDCOLUMNS (
+			        WithCum,
+			        "@draw", VAR t = [Value] RETURN [@cumDraw] - IF ( t = 1, 0, MAXX ( FILTER ( WithCum, [Value] = t - 1 ), [@cumDraw] ) )
+			    )
+			-- balance at the start of each year: each draw, rolled forward by the factors of the years since
+			VAR WithBal =
+			    ADDCOLUMNS (
+			        Draws,
+			        "@B",
+			            VAR s = [Value]
+			            RETURN
+			                SUMX (
+			                    FILTER ( Draws, [Value] <= s ),
+			                    VAR t = [Value]
+			                    RETURN [@draw] * COALESCE ( PRODUCTX ( FILTER ( Draws, [Value] >= t && [Value] < s ), [@k] ), 1 )
+			                )
+			    )
+			VAR BendBuild = SUMX ( Draws, VAR t = [Value] RETURN [@draw] * PRODUCTX ( FILTER ( Draws, [Value] >= t ), [@k] ) )
+			-- last 10% on delivery, indexed; drawn from what is left of equity, then mortgage
+			VAR cnW = MAXX ( FILTER ( Cum, [Value] = w ), [@cn] )
+			VAR cnF = cnW + 0.10 * P0 * idxW / idx0
+			VAR Bend = BendBuild + MAX ( 0, cnF - E ) - MAX ( 0, cnW - E )
+			VAR Cash = MAX ( 0, E - cnF )
+			VAR Payments = SUMX ( WithBal, [@a] * [@B] )
+			VAR RentTotal = SUMX ( Yrs1, 12 * R * ( 1 + g ) ^ ( [Value] - 1 ) )
+			VAR Savings = 12 * M * w - RentTotal - Payments
+			-- feasibility: monthly mortgage payment never above M (also after delivery), loan up to 75% of market value
+			VAR MaxMonthly = MAXX ( WithBal, [@a] * [@B] / 12 )
+			VAR iLast = MAXX ( FILTER ( Yrs1, [Value] = w ), [@i] )
+			VAR nAfter = 360 - 12 * w
+			VAR MonthlyAfter = Bend * iLast / ( 1 - ( 1 + iLast ) ^ ( - nAfter ) )
+			VAR Feasible = MaxMonthly <= M && MonthlyAfter <= M && Bend <= 0.75 * [V0]
+			RETURN IF ( [Data OK] && Feasible, [VW] - Bend + Cash + Savings )
+		formatString: #,0
+		displayFolder: 3 Net worth
+		lineageTag: fd141b4b-c526-473c-a631-bdc2dd3e36c2
+
+	/// Net worth of the discounted apartment minus net worth of buying second-hand now. Positive: waiting for the discounted apartment pays.
+	measure 'Gap A minus B' =
+			VAR a = [NW A]
+			VAR b = [NW B]
+			RETURN IF ( NOT ISBLANK ( a ) && NOT ISBLANK ( b ), a - b )
+		formatString: #,0
+		displayFolder: 3 Net worth
+		lineageTag: 2b861e59-f14f-4e4a-9b80-11b4e5c92519
+
+	/// Largest waiting period (1 to 7, within the data) for which the discounted apartment still comes out ahead
+	measure 'Break-even Years' = MAXX ( FILTER ( ALL ( WaitAxis[Wait Years] ), [Gap A minus B] > 0 ), WaitAxis[Wait Years] )
+		formatString: 0
+		displayFolder: 3 Net worth
+		lineageTag: aadd382e-3b9f-45d4-914b-e231bb9c2cd7
+
+	/// Discount implied by the deals: 1 - average purchase price per sqm / median second-hand price per sqm (buildings 2-15 years old) in the same city and lottery year. Likely an upper bound: sqm definitions and location may differ.
+	measure 'Implied Discount' =
+			VAR sh = LOOKUPVALUE ( PriceGrowth[hetzion_price_sqm], PriceGrowth[city_name], [Selected City], PriceGrowth[Year], [Y0] )
+			RETURN IF ( NOT ISBLANK ( sh ), 1 - AVERAGE ( Projects[purchase_price_per_sqm] ) / sh )
+		formatString: 0%
+		displayFolder: 2 Prices
+		lineageTag: 35a2a769-6132-4918-a444-e380ec91565c
+
+	/// Discount in use, by the scenario selector: 29% from same-parcel sales (default), conservative 21%, upper bound vs the city second-hand median, or the manual slider
+	measure 'Discount Used' =
+			VAR s = SELECTEDVALUE ( DiscountScenario[ScenarioOrder], 1 )
+			RETURN SWITCH ( s, 2, 0.21, 3, [Implied Discount], 4, [Discount Value], 0.29 )
+		formatString: 0%
+		displayFolder: 2 Prices
+		lineageTag: 67e418fa-0381-4a6a-8909-ed88f690d5b0
+
+	/// Rent paid while waiting for the discounted apartment
+	measure 'A Rent Paid' =
+			VAR w = [W]
+			VAR R = [Rent Value]
+			VAR g = [Rent Rate]
+			RETURN IF ( [Data OK], SUMX ( GENERATESERIES ( 1, w, 1 ), 12 * R * ( 1 + g ) ^ ( [Value] - 1 ) ) )
+		formatString: #,0
+		displayFolder: 4 Breakdown
+		lineageTag: 71f15f31-b754-4ce4-acf3-c65256f603ce
+
+	/// Mortgage interest paid on the second-hand path until the delivery date (payments minus principal repaid)
+	measure 'B Interest Paid' =
+			VAR y = [Y0]
+			VAR w = [W]
+			VAR E = [Equity Value]
+			VAR V0 = [V0 B]
+			VAR Yrs1 =
+			    ADDCOLUMNS (
+			        GENERATESERIES ( 1, w, 1 ),
+			        "@i", LOOKUPVALUE ( Rates[average_rate], Rates[Year], y + [Value] ) / 1200,
+			        "@n", 360 - 12 * ( [Value] - 1 )
+			    )
+			VAR Yrs2 = ADDCOLUMNS ( Yrs1, "@pm", [@i] / ( 1 - ( 1 + [@i] ) ^ ( - [@n] ) ), "@q", ( 1 + [@i] ) ^ 12 )
+			VAR Yrs = ADDCOLUMNS ( Yrs2, "@k", [@q] - [@pm] * ( [@q] - 1 ) / [@i], "@a", 12 * [@pm] )
+			VAR L = MAX ( 0, V0 + [Tax B] - E )
+			VAR WithBal = ADDCOLUMNS ( Yrs, "@B", VAR s = [Value] RETURN L * COALESCE ( PRODUCTX ( FILTER ( Yrs, [Value] < s ), [@k] ), 1 ) )
+			VAR Bend = L * PRODUCTX ( Yrs, [@k] )
+			VAR Payments = SUMX ( WithBal, [@a] * [@B] )
+			RETURN IF ( [Data OK], Payments - ( L - Bend ) )
+		formatString: #,0
+		displayFolder: 4 Breakdown
+		lineageTag: 8fd87ba3-9e81-4b8c-967a-06530f26873a
+
+	/// Mortgage interest paid on the discounted-apartment path during construction (payments minus principal repaid)
+	measure 'A Interest Paid' =
+			VAR y = [Y0]
+			VAR w = [W]
+			VAR E = [Equity Value]
+			VAR P0 = [P0]
+			VAR idx0 = LOOKUPVALUE ( ConstructionIndex[avg_index], ConstructionIndex[Year], y )
+			VAR Yrs1 =
+			    ADDCOLUMNS (
+			        GENERATESERIES ( 1, w, 1 ),
+			        "@i", LOOKUPVALUE ( Rates[average_rate], Rates[Year], y + [Value] ) / 1200,
+			        "@n", 360 - 12 * ( [Value] - 1 ),
+			        "@idx", LOOKUPVALUE ( ConstructionIndex[avg_index], ConstructionIndex[Year], y + [Value] )
+			    )
+			VAR Yrs2 = ADDCOLUMNS ( Yrs1, "@pm", [@i] / ( 1 - ( 1 + [@i] ) ^ ( - [@n] ) ), "@q", ( 1 + [@i] ) ^ 12 )
+			VAR Yrs3 = ADDCOLUMNS ( Yrs2, "@k", [@q] - [@pm] * ( [@q] - 1 ) / [@i], "@a", 12 * [@pm], "@flow", 0.63 * P0 / w * [@idx] / idx0 )
+			VAR pay0 = 0.27 * P0 - [Grant] + [Tax A]
+			VAR Cum = ADDCOLUMNS ( Yrs3, "@cn", VAR t = [Value] RETURN pay0 + SUMX ( FILTER ( Yrs3, [Value] <= t ), [@flow] ) )
+			VAR WithCum = ADDCOLUMNS ( Cum, "@cumDraw", MAX ( 0, [@cn] - E ) )
+			VAR Draws = ADDCOLUMNS ( WithCum, "@draw", VAR t = [Value] RETURN [@cumDraw] - IF ( t = 1, 0, MAXX ( FILTER ( WithCum, [Value] = t - 1 ), [@cumDraw] ) ) )
+			VAR WithBal =
+			    ADDCOLUMNS (
+			        Draws,
+			        "@B",
+			            VAR s = [Value]
+			            RETURN SUMX ( FILTER ( Draws, [Value] <= s ), VAR t = [Value] RETURN [@draw] * COALESCE ( PRODUCTX ( FILTER ( Draws, [Value] >= t && [Value] < s ), [@k] ), 1 ) )
+			    )
+			VAR BendBuild = SUMX ( Draws, VAR t = [Value] RETURN [@draw] * PRODUCTX ( FILTER ( Draws, [Value] >= t ), [@k] ) )
+			VAR Drawn = SUMX ( Draws, [@draw] )
+			VAR Payments = SUMX ( WithBal, [@a] * [@B] )
+			RETURN IF ( [Data OK], Payments - ( Drawn - BendBuild ) )
+		formatString: #,0
+		displayFolder: 4 Breakdown
+		lineageTag: 5b355473-138d-48be-ad2c-d9e2ff3f28b1
+
+	/// Value of the discounted apartment on delivery minus the price paid at the lottery (after grant) - the 'paper profit' often quoted in the media
+	measure 'Paper Gain A' = IF ( [Data OK], [VW] - ( [P0] - [Grant] ) )
+		formatString: #,0
+		displayFolder: 4 Breakdown
+		lineageTag: 391cbed4-e68d-471a-9ee7-b282c5ffcdbc
+
+	/// One-line answer for the main page
+	measure Verdict =
+			VAR a = [NW A]
+			VAR b = [NW B]
+			VAR be = [Break-even Years]
+			RETURN UNICHAR ( 8207 ) &
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( [Y0] ) || ISBLANK ( [Selected City] ), "בחרו עיר אחת ושנת הגרלה אחת",
+			        NOT [Data OK], "אין נתוני מחירים עד שנת המסירה. אפשר לבחור עד " & [Max W With Data] & " שנות המתנה",
+			        ISBLANK ( a ) && ISBLANK ( b ), "שני המסלולים לא אפשריים בתקציב הזה",
+			        ISBLANK ( b ), "יד שנייה לא אפשרית בתקציב הזה: הדירה בהנחה היא הדרך לקנות",
+			        ISBLANK ( a ), "הדירה בהנחה לא אפשרית בתקציב הזה",
+			        a > b, "כדאי לחכות לדירה בהנחה" & IF ( NOT ISBLANK ( be ), ": עדיפה עד " & be & " שנות המתנה" ),
+			        "כדאי לקנות יד שנייה עכשיו"
+			    )
+		displayFolder: 5 Display
+		lineageTag: 7cca53f9-ca31-4355-b5f7-b17426c184ab
+
+	/// For conditional formatting: green when the discounted apartment wins, coral when second-hand wins, gray when not feasible
+	measure 'Gap Color' =
+			VAR g = [Gap A minus B]
+			RETURN SWITCH ( TRUE (), ISBLANK ( g ), "#B4B2A9", g > 0, "#1D9E75", "#D85A30" )
+		displayFolder: 5 Display
+		lineageTag: fc61c801-f26b-4082-b481-a109289f9e4d
+
+	measure 'Data Note' = IF ( NOT ISBLANK ( [Y0] ), UNICHAR ( 8207 ) & [Projects Count] & " פרויקטים  |  הגרלות " & [Y0] & "  |  הנחה " & FORMAT ( [Discount Used], "0%" ) & "  |  מחירים עד 2024" & UNICHAR ( 8207 ) )
+		displayFolder: 5 Display
+		lineageTag: 2a6ebe0d-65d4-4ab6-a1e2-9fb06513f35e
+
+	/// City where the second-hand alternative is bought: the SecondHandCity selection, else the project city
+	measure 'B City' = SELECTEDVALUE ( SecondHandCity[SH City], [Selected City] )
+		displayFolder: 6 Cross-city
+		lineageTag: 5d908659-b1fb-4e2c-bf89-4aaff42b60db
+
+	/// Second-hand price on the lottery date in city B: the project's market value (V0) scaled by the ratio of the two cities' median second-hand price per sqm that year. Equals V0 when B is the project city.
+	measure 'V0 B' =
+			VAR y = [Y0]
+			VAR bc = [B City]
+			VAR c = [Selected City]
+			VAR mB = CALCULATE ( MAX ( PriceGrowth[hetzion_price_sqm] ), ALL ( PriceGrowth ), PriceGrowth[city_name] = bc, PriceGrowth[Year] = y )
+			VAR mA = CALCULATE ( MAX ( PriceGrowth[hetzion_price_sqm] ), ALL ( PriceGrowth ), PriceGrowth[city_name] = c, PriceGrowth[Year] = y )
+			RETURN IF ( bc = c, [V0], DIVIDE ( [V0] * mB, mA ) )
+		formatString: #,0
+		displayFolder: 6 Cross-city
+		lineageTag: 3308f2f5-7e83-4355-9984-34f04bc9beef
+
+	/// City B has at least 30 second-hand deals in the lottery year and in every year to delivery
+	measure 'B City OK' =
+			VAR y = [Y0]
+			VAR w = [W]
+			VAR bc = [B City]
+			VAR n = CALCULATE ( COUNTROWS ( PriceGrowth ), ALL ( PriceGrowth ), PriceGrowth[city_name] = bc, PriceGrowth[Year] > y, PriceGrowth[Year] <= y + w, PriceGrowth[deals] >= 30 )
+			VAR b = CALCULATE ( COUNTROWS ( PriceGrowth ), ALL ( PriceGrowth ), PriceGrowth[city_name] = bc, PriceGrowth[Year] = y, PriceGrowth[deals] >= 30 )
+			RETURN n = w && b = 1
+		displayFolder: 6 Cross-city
+		lineageTag: c70ef287-766a-4b34-87a9-9e42400fb0cd
+
+	/// Value of the second-hand apartment in city B on the delivery date: V0 B grown by city B's yearly change
+	measure 'VW B' =
+			VAR y = [Y0]
+			VAR bc = [B City]
+			VAR w = [W]
+			VAR growth =
+			    PRODUCTX (
+			        FILTER ( ALL ( PriceGrowth ), PriceGrowth[city_name] = bc && PriceGrowth[Year] > y && PriceGrowth[Year] <= y + w ),
+			        1 + PriceGrowth[hetzion_change_percentage] / 100
+			    )
+			RETURN IF ( [Data OK] && [B City OK], [V0 B] * growth )
+		formatString: #,0
+		displayFolder: 6 Cross-city
+		lineageTag: c6e09d71-bd5b-4601-be8e-c1278d28d1c9
+
+	/// How much more net worth buying second-hand in city B gives than waiting for the discounted apartment. Blank when the discounted apartment wins or either path is not feasible.
+	measure 'SH Advantage' =
+			VAR g = [Gap A minus B]
+			RETURN IF ( g < 0 && [In Radius], - g )
+		formatString: #,0
+		displayFolder: 6 Cross-city
+		lineageTag: 36f07913-400d-4eb2-b387-907a0c264ca5
+
+	/// One-line summary for the cross-city page
+	measure 'Cross Summary' =
+			VAR c = [Selected City]
+			VAR h = [Home City Used]
+			VAR rad = [Radius Value]
+			VAR wins = COUNTROWS ( FILTER ( ALL ( SecondHandCity[SH City] ), [In Radius] && [Gap A minus B] < 0 ) )
+			VAR comparable = COUNTROWS ( FILTER ( ALL ( SecondHandCity[SH City] ), [In Radius] && NOT ISBLANK ( [Gap A minus B] ) ) )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( c ) && NOT ISBLANK ( [Y0] ),
+			        UNICHAR ( 8207 ) & "יד שנייה עדיפה על הזכייה ב" & c & " ב-" & COALESCE ( wins, 0 ) & " ערים, מתוך " & COALESCE ( comparable, 0 ) & " ערים שאפשר להשוות עד " & rad & " ק""מ מ" & h & UNICHAR ( 8207 ),
+			        UNICHAR ( 8207 ) & "בחרו עיר אחת ושנת הגרלה אחת"
+			    )
+		displayFolder: 6 Cross-city
+		lineageTag: aa65cf4e-33cb-4ecd-a968-8a7f21936070
+
+	/// Net worth of buying second-hand in city B minus waiting for the discounted apartment. Positive: second-hand in B wins. Blank when not comparable.
+	measure 'Cross Gap' =
+			VAR g = [Gap A minus B]
+			RETURN IF ( NOT ISBLANK ( g ) && [In Radius], - g )
+		formatString: #,0
+		displayFolder: 6 Cross-city
+		lineageTag: 0e91c92d-7184-440e-a094-09f42341307b
+
+	/// Centre of the radius: the HomeCity selection, else the city of the won project
+	measure 'Home City Used' = SELECTEDVALUE ( HomeCity[Home City], [Selected City] )
+		displayFolder: 6 Cross-city
+		lineageTag: 1edd614e-cac8-43c9-8e16-7c707d860101
+
+	/// Great-circle (air) distance in km between the home city and the second-hand city B (haversine, CBS city centres)
+	measure 'Distance km' =
+			VAR h = [Home City Used]
+			VAR b = [B City]
+			VAR lat1 = LOOKUPVALUE ( CityCoords[lat], CityCoords[city_name], h )
+			VAR lon1 = LOOKUPVALUE ( CityCoords[lon], CityCoords[city_name], h )
+			VAR lat2 = LOOKUPVALUE ( CityCoords[lat], CityCoords[city_name], b )
+			VAR lon2 = LOOKUPVALUE ( CityCoords[lon], CityCoords[city_name], b )
+			VAR r = PI () / 180
+			VAR a = SIN ( ( lat2 - lat1 ) * r / 2 ) ^ 2 + COS ( lat1 * r ) * COS ( lat2 * r ) * SIN ( ( lon2 - lon1 ) * r / 2 ) ^ 2
+			RETURN IF ( NOT ISBLANK ( lat1 ) && NOT ISBLANK ( lat2 ), 2 * 6371 * ASIN ( SQRT ( a ) ) )
+		formatString: 0
+		displayFolder: 6 Cross-city
+		lineageTag: 315bb544-b467-43ac-924b-c68d6546ac6f
+
+	/// City B is within the chosen radius of the home city
+	measure 'In Radius' =
+			VAR d = [Distance km]
+			RETURN NOT ISBLANK ( d ) && d <= [Radius Value]
+		displayFolder: 6 Cross-city
+		lineageTag: 06d999aa-0839-4e2c-99c5-fe714ea02b0f
+
+	/// Distance in km, only for cities that are comparable and within the radius (for the table)
+	measure 'Distance Shown' = IF ( NOT ISBLANK ( [Cross Gap] ), [Distance km] )
+		formatString: 0
+		displayFolder: 6 Cross-city
+		lineageTag: 896c8ecd-0292-46aa-810c-ae1fff7bbeb7
+
+	/// NW B only for cities within the radius (for the table)
+	measure 'NW B Shown' = IF ( NOT ISBLANK ( [Cross Gap] ), [NW B] )
+		formatString: #,0
+		displayFolder: 6 Cross-city
+		lineageTag: 9fde4ec8-750d-4147-bf36-f7c6d6508a70
+
+	column project_id
+		dataType: int64
+		formatString: 0
+		lineageTag: fd0b4517-202d-4050-b555-09090e36932b
+		summarizeBy: sum
+		sourceColumn: project_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column city
+		dataType: string
+		lineageTag: 47fb8b7f-14fd-4baf-be96-4fa6b0a4b11a
+		summarizeBy: none
+		sourceColumn: city
+
+		annotation SummarizationSetBy = Automatic
+
+	column lottery_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 26ec5f5f-47f7-47d7-9283-4f4cf07f64b6
+		summarizeBy: none
+		sourceColumn: lottery_date
+
+		variation Variation
+			isDefault
+			relationship: f36d60f2-2c54-4d93-ba76-77e455ae81de
+			defaultHierarchy: LocalDateTable_49be7c5a-a75f-4071-9170-0d28f44395ad.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column lottery_year
+		dataType: int64
+		formatString: 0
+		lineageTag: 7e4173f4-33b0-4e64-87e8-74f1eb643a68
+		summarizeBy: sum
+		sourceColumn: lottery_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column units_lottery
+		dataType: int64
+		formatString: 0
+		lineageTag: 4c6aca96-77fa-4996-8252-340f49ea8cc2
+		summarizeBy: sum
+		sourceColumn: units_lottery
+
+		annotation SummarizationSetBy = Automatic
+
+	column price_per_sqm_site
+		dataType: double
+		lineageTag: 6cd2a302-8b5a-405f-8980-dd7dc249b446
+		summarizeBy: sum
+		sourceColumn: price_per_sqm_site
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column price_base_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: fb5b0d81-d0af-48c5-ba72-d9ea36b74490
+		summarizeBy: none
+		sourceColumn: price_base_date
+
+		variation Variation
+			isDefault
+			relationship: 94493f7d-80eb-4419-9393-9dc6ae8fa842
+			defaultHierarchy: LocalDateTable_cee49446-756e-4348-82ec-ca69bcf740bc.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column price_base_date_imputed
+		dataType: int64
+		formatString: 0
+		lineageTag: 455a1a7d-572b-4c54-8b5c-46e4a3d24366
+		summarizeBy: sum
+		sourceColumn: price_base_date_imputed
+
+		annotation SummarizationSetBy = Automatic
+
+	column index_at_base
+		dataType: double
+		lineageTag: 04326061-dc3f-4106-b4ba-797abdbd352f
+		summarizeBy: sum
+		sourceColumn: index_at_base
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column index_at_lottery
+		dataType: double
+		lineageTag: be088c85-c4e0-4475-9872-e9cbe0dbf766
+		summarizeBy: sum
+		sourceColumn: index_at_lottery
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column indexation_factor
+		dataType: double
+		lineageTag: 614612c1-7f13-4508-a04f-37be5117b56a
+		summarizeBy: sum
+		sourceColumn: indexation_factor
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column purchase_price_per_sqm
+		dataType: double
+		lineageTag: 6a4fc3ff-256a-4b6f-ada3-d351d4fc93f7
+		summarizeBy: sum
+		sourceColumn: purchase_price_per_sqm
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column grant_nis
+		dataType: int64
+		formatString: 0
+		lineageTag: e091ed9b-a172-48c5-ad98-a7a645f25d56
+		summarizeBy: sum
+		sourceColumn: grant_nis
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'public project_purchase_price' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost", "real_estate"),
+				    public_project_purchase_price = Source{[Schema="public",Item="project_purchase_price"]}[Data]
+				in
+				    public_project_purchase_price
+
+	annotation PBI_ResultType = Table
+

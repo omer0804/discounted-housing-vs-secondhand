@@ -1,0 +1,223 @@
+{
+    "$schema":  "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+    "name":  "mrc0022",
+    "position":  {
+                     "x":  1040,
+                     "y":  370,
+                     "z":  9,
+                     "height":  600,
+                     "width":  560,
+                     "tabOrder":  9
+                 },
+    "visual":  {
+                   "visualType":  "multiRowCard",
+                   "query":  {
+                                 "queryState":  {
+                                                    "Values":  {
+                                                                   "projections":  [
+                                                                                       {
+                                                                                           "field":  {
+                                                                                                         "Measure":  {
+                                                                                                                         "Expression":  {
+                                                                                                                                            "SourceRef":  {
+                                                                                                                                                              "Entity":  "Projects"
+                                                                                                                                                          }
+                                                                                                                                        },
+                                                                                                                         "Property":  "P0"
+                                                                                                                     }
+                                                                                                     },
+                                                                                           "queryRef":  "Projects.P0",
+                                                                                           "nativeQueryRef":  "P0",
+                                                                                           "displayName":  "מחיר בהנחה"
+                                                                                       },
+                                                                                       {
+                                                                                           "field":  {
+                                                                                                         "Measure":  {
+                                                                                                                         "Expression":  {
+                                                                                                                                            "SourceRef":  {
+                                                                                                                                                              "Entity":  "Projects"
+                                                                                                                                                          }
+                                                                                                                                        },
+                                                                                                                         "Property":  "V0"
+                                                                                                                     }
+                                                                                                     },
+                                                                                           "queryRef":  "Projects.V0",
+                                                                                           "nativeQueryRef":  "V0",
+                                                                                           "displayName":  "מחיר יד שנייה"
+                                                                                       },
+                                                                                       {
+                                                                                           "field":  {
+                                                                                                         "Measure":  {
+                                                                                                                         "Expression":  {
+                                                                                                                                            "SourceRef":  {
+                                                                                                                                                              "Entity":  "Projects"
+                                                                                                                                                          }
+                                                                                                                                        },
+                                                                                                                         "Property":  "VW"
+                                                                                                                     }
+                                                                                                     },
+                                                                                           "queryRef":  "Projects.VW",
+                                                                                           "nativeQueryRef":  "VW",
+                                                                                           "displayName":  "שווי במסירה"
+                                                                                       },
+                                                                                       {
+                                                                                           "field":  {
+                                                                                                         "Measure":  {
+                                                                                                                         "Expression":  {
+                                                                                                                                            "SourceRef":  {
+                                                                                                                                                              "Entity":  "Projects"
+                                                                                                                                                          }
+                                                                                                                                        },
+                                                                                                                         "Property":  "Paper Gain A"
+                                                                                                                     }
+                                                                                                     },
+                                                                                           "queryRef":  "Projects.Paper Gain A",
+                                                                                           "nativeQueryRef":  "Paper Gain A",
+                                                                                           "displayName":  "רווח על הנייר"
+                                                                                       },
+                                                                                       {
+                                                                                           "field":  {
+                                                                                                         "Measure":  {
+                                                                                                                         "Expression":  {
+                                                                                                                                            "SourceRef":  {
+                                                                                                                                                              "Entity":  "Projects"
+                                                                                                                                                          }
+                                                                                                                                        },
+                                                                                                                         "Property":  "A Rent Paid"
+                                                                                                                     }
+                                                                                                     },
+                                                                                           "queryRef":  "Projects.A Rent Paid",
+                                                                                           "nativeQueryRef":  "A Rent Paid",
+                                                                                           "displayName":  "שכירות בהמתנה"
+                                                                                       },
+                                                                                       {
+                                                                                           "field":  {
+                                                                                                         "Measure":  {
+                                                                                                                         "Expression":  {
+                                                                                                                                            "SourceRef":  {
+                                                                                                                                                              "Entity":  "Projects"
+                                                                                                                                                          }
+                                                                                                                                        },
+                                                                                                                         "Property":  "A Interest Paid"
+                                                                                                                     }
+                                                                                                     },
+                                                                                           "queryRef":  "Projects.A Interest Paid",
+                                                                                           "nativeQueryRef":  "A Interest Paid",
+                                                                                           "displayName":  "ריבית: בהנחה"
+                                                                                       },
+                                                                                       {
+                                                                                           "field":  {
+                                                                                                         "Measure":  {
+                                                                                                                         "Expression":  {
+                                                                                                                                            "SourceRef":  {
+                                                                                                                                                              "Entity":  "Projects"
+                                                                                                                                                          }
+                                                                                                                                        },
+                                                                                                                         "Property":  "B Interest Paid"
+                                                                                                                     }
+                                                                                                     },
+                                                                                           "queryRef":  "Projects.B Interest Paid",
+                                                                                           "nativeQueryRef":  "B Interest Paid",
+                                                                                           "displayName":  "ריבית: יד שנייה"
+                                                                                       },
+                                                                                       {
+                                                                                           "field":  {
+                                                                                                         "Measure":  {
+                                                                                                                         "Expression":  {
+                                                                                                                                            "SourceRef":  {
+                                                                                                                                                              "Entity":  "Projects"
+                                                                                                                                                          }
+                                                                                                                                        },
+                                                                                                                         "Property":  "Tax A"
+                                                                                                                     }
+                                                                                                     },
+                                                                                           "queryRef":  "Projects.Tax A",
+                                                                                           "nativeQueryRef":  "Tax A",
+                                                                                           "displayName":  "מס רכישה: בהנחה"
+                                                                                       },
+                                                                                       {
+                                                                                           "field":  {
+                                                                                                         "Measure":  {
+                                                                                                                         "Expression":  {
+                                                                                                                                            "SourceRef":  {
+                                                                                                                                                              "Entity":  "Projects"
+                                                                                                                                                          }
+                                                                                                                                        },
+                                                                                                                         "Property":  "Tax B"
+                                                                                                                     }
+                                                                                                     },
+                                                                                           "queryRef":  "Projects.Tax B",
+                                                                                           "nativeQueryRef":  "Tax B",
+                                                                                           "displayName":  "מס: יד שנייה"
+                                                                                       },
+                                                                                       {
+                                                                                           "field":  {
+                                                                                                         "Measure":  {
+                                                                                                                         "Expression":  {
+                                                                                                                                            "SourceRef":  {
+                                                                                                                                                              "Entity":  "Projects"
+                                                                                                                                                          }
+                                                                                                                                        },
+                                                                                                                         "Property":  "Discount Used"
+                                                                                                                     }
+                                                                                                     },
+                                                                                           "queryRef":  "Projects.Discount Used",
+                                                                                           "nativeQueryRef":  "Discount Used",
+                                                                                           "displayName":  "אחוז ההנחה"
+                                                                                       }
+                                                                                   ]
+                                                               }
+                                                }
+                             },
+                   "visualContainerObjects":  {
+                                                  "title":  [
+                                                                {
+                                                                    "properties":  {
+                                                                                       "show":  {
+                                                                                                    "expr":  {
+                                                                                                                 "Literal":  {
+                                                                                                                                 "Value":  "true"
+                                                                                                                             }
+                                                                                                             }
+                                                                                                },
+                                                                                       "text":  {
+                                                                                                    "expr":  {
+                                                                                                                 "Literal":  {
+                                                                                                                                 "Value":  "\u0027מאיפה בא הפער\u0027"
+                                                                                                                             }
+                                                                                                             }
+                                                                                                },
+                                                                                       "fontSize":  {
+                                                                                                        "expr":  {
+                                                                                                                     "Literal":  {
+                                                                                                                                     "Value":  "14D"
+                                                                                                                                 }
+                                                                                                                 }
+                                                                                                    },
+                                                                                       "alignment":  {
+                                                                                                         "expr":  {
+                                                                                                                      "Literal":  {
+                                                                                                                                      "Value":  "\u0027right\u0027"
+                                                                                                                                  }
+                                                                                                                  }
+                                                                                                     }
+                                                                                   }
+                                                                }
+                                                            ],
+                                                  "subTitle":  [
+                                                                   {
+                                                                       "properties":  {
+                                                                                          "show":  {
+                                                                                                       "expr":  {
+                                                                                                                    "Literal":  {
+                                                                                                                                    "Value":  "false"
+                                                                                                                                }
+                                                                                                                }
+                                                                                                   }
+                                                                                      }
+                                                                   }
+                                                               ]
+                                              },
+                   "drillFilterOtherVisuals":  true
+               }
+}

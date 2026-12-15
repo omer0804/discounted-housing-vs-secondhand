@@ -1,0 +1,26 @@
+table WaitYears
+	lineageTag: 29e0186e-f083-40ba-b2b3-2c514a7c721c
+
+	measure 'WaitYears Value' = SELECTEDVALUE('WaitYears'[WaitYears], 4)
+		formatString: 0
+		lineageTag: bb8f82a8-d9f7-471e-8588-d613a807ff12
+
+	column WaitYears
+		formatString: 0
+		lineageTag: 22862781-4b2c-4703-abba-3c734d0cb1e8
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+	partition WaitYears = calculated
+		mode: import
+		source = GENERATESERIES(1, 7, 1)
+
+	annotation PBI_Id = 28b0ae3755a34be8ab6ac913b9a87d48
+

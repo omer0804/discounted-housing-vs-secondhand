@@ -1,0 +1,13 @@
+/// Disconnected list: where the user lives or works (centre of the radius)
+table HomeCity
+	lineageTag: 5ef76808-cf4c-41cb-8571-12cefb95a1f6
+
+	column 'Home City'
+		lineageTag: b657fb81-e801-406a-aa6d-f3654ee59135
+		isNameInferred
+		sourceColumn: [Home City]
+
+	partition HomeCity = calculated
+		mode: import
+		source = DISTINCT ( SELECTCOLUMNS ( PriceGrowth, "Home City", PriceGrowth[city_name] ) )
+

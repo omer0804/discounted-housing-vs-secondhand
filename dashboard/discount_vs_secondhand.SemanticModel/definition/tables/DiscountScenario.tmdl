@@ -1,0 +1,19 @@
+/// How the discount (and so the market value on the lottery date) is set
+table DiscountScenario
+	lineageTag: 34b734d1-a55b-436d-a88d-733bcc3db681
+
+	column Scenario
+		lineageTag: 1c2706ed-3b45-4db8-857e-f46a286e2955
+		isNameInferred
+		sourceColumn: [Scenario]
+		sortByColumn: ScenarioOrder
+
+	column ScenarioOrder
+		lineageTag: bb122887-b947-4764-828b-bd6f73227717
+		isNameInferred
+		sourceColumn: [ScenarioOrder]
+
+	partition DiscountScenario = calculated
+		mode: import
+		source = DATATABLE ( "Scenario", STRING, "ScenarioOrder", INTEGER, { { "מכירות באותם מגרשים: 29% (ברירת מחדל)", 1 }, { "שמרני: 21% (מרכז המחקר של הכנסת)", 2 }, { "גבול עליון: מול חציון יד שנייה בעיר", 3 }, { "ידני: לפי הסלייסר", 4 } } )
+

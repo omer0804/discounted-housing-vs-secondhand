@@ -1,0 +1,12 @@
+# Raw nadlan deal exports (~200MB): download from odata.org.il (dataset nadlan)
+data/raw/part-*.csv
+
+# Power BI local cache and per-user settings (PBIP)
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+
+# Older binary copy of the report (the PBIP folder is the source of truth)
+dashboard/discounted_vs_secondhand.pbix
+
+# Office lock files
+~$*

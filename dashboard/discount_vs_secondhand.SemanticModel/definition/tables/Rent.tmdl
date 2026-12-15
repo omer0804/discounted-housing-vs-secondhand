@@ -1,0 +1,26 @@
+table Rent
+	lineageTag: 3b79beaf-c15a-48fc-89ec-970ed4c65584
+
+	measure 'Rent Value' = SELECTEDVALUE('Rent'[Rent], 4500)
+		formatString: 0
+		lineageTag: 1a6e4780-4b39-4e4d-ab18-fb7aa29bf17e
+
+	column Rent
+		formatString: 0
+		lineageTag: 0fd8048a-9a7c-4e94-9516-5bd5d70b43aa
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+	partition Rent = calculated
+		mode: import
+		source = GENERATESERIES(1500, 12000, 250)
+
+	annotation PBI_Id = 4a6b4fc2e84e40bc89b402babee6f414
+

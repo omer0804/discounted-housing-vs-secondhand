@@ -1,0 +1,42 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-IL
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["RentGrowth","Projects","PriceGrowth","Rates","TaxBrackets","ConstructionIndex"]
+
+annotation PBI_ProTooling = ["MCP-PBIModeling","DevMode"]
+
+ref table Projects
+ref table DateTableTemplate_5997350f-f2e8-4efd-8457-8c44d49497bd
+ref table LocalDateTable_49be7c5a-a75f-4071-9170-0d28f44395ad
+ref table LocalDateTable_cee49446-756e-4348-82ec-ca69bcf740bc
+ref table PriceGrowth
+ref table Rates
+ref table TaxBrackets
+ref table LocalDateTable_f402076b-9079-4c3f-a5ff-aad5d4ea7074
+ref table LocalDateTable_29033966-6525-4683-a40f-a4c356755159
+ref table LocalDateTable_6fcda4bd-3ba2-49d9-b758-cbb8a3f057e3
+ref table ConstructionIndex
+ref table Equity
+ref table MonthlyPayment
+ref table Rent
+ref table WaitYears
+ref table Discount
+ref table AptSize
+ref table RentGrowth
+ref table DiscountScenario
+ref table WaitAxis
+ref table SecondHandCity
+ref table CityCoords
+ref table HomeCity
+ref table Radius
+
+ref cultureInfo en-US
+

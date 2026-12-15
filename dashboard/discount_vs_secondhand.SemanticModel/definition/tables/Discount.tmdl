@@ -1,0 +1,28 @@
+table Discount
+	lineageTag: e96e01fe-4206-4ad8-9325-e93ebacede19
+
+	measure 'Discount Value' = SELECTEDVALUE('Discount'[Discount], 0.29)
+		lineageTag: 2ca82307-1c73-4dae-83be-96b32a2e5836
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Discount
+		lineageTag: 33a5f19e-0179-46ab-9b11-1c9989dc1ae0
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Discount = calculated
+		mode: import
+		source = GENERATESERIES(0.10, 0.50, 0.01)
+
+	annotation PBI_Id = e70672d5dc534264b339580a6a6f3ff3
+

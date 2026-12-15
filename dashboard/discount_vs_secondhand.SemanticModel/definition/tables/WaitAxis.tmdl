@@ -1,0 +1,13 @@
+/// Disconnected 1-7 axis for the gap-by-waiting-years chart
+table WaitAxis
+	lineageTag: b8b83f6c-b337-41fe-a1c1-b18b5d317736
+
+	column 'Wait Years'
+		lineageTag: dc38723b-e84f-4682-8d2c-7ef18cfed3cb
+		isNameInferred
+		sourceColumn: [Wait Years]
+
+	partition WaitAxis = calculated
+		mode: import
+		source = SELECTCOLUMNS ( GENERATESERIES ( 1, 7, 1 ), "Wait Years", [Value] )
+

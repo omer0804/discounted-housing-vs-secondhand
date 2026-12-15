@@ -1,0 +1,23 @@
+/// What-if: radius in km around the home city for second-hand suggestions
+table Radius
+	lineageTag: 30e79fdc-1fb1-42b0-a2f9-5204f4d180d8
+
+	measure 'Radius Value' = SELECTEDVALUE ( Radius[Value], 75 )
+		formatString: 0
+		lineageTag: a8ef9bb4-4f37-4c40-b740-41a1ca9baa77
+
+	column Value
+		lineageTag: 4bbfcaa1-8461-4bf0-aa7a-c223745855d0
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+	partition Radius = calculated
+		mode: import
+		source = GENERATESERIES ( 10, 150, 5 )
+

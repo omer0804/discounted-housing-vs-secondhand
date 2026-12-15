@@ -1,0 +1,16 @@
+/// Disconnected list of cities for the second-hand alternative (cross-city page)
+table SecondHandCity
+	lineageTag: 604377fb-4252-4a80-bd8f-4e92d6ead580
+
+	column 'SH City'
+		lineageTag: d37df62c-1ba9-459d-bb2a-80c5ce5d594e
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [SH City]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition SecondHandCity = calculated
+		mode: import
+		source = DISTINCT ( SELECTCOLUMNS ( PriceGrowth, "SH City", PriceGrowth[city_name] ) )
+
