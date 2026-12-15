@@ -468,6 +468,18 @@ table Projects
 		displayFolder: 6 Cross-city
 		lineageTag: 9fde4ec8-750d-4147-bf36-f7c6d6508a70
 
+	/// Same gap, formatted in thousands with a K suffix, for chart axes and labels
+	measure 'Gap (K)' = DIVIDE ( [Gap A minus B], 1000 )
+		formatString: #,0\K
+		displayFolder: 5 Display
+		lineageTag: 7d3c1a52-6b0e-4f1e-9a43-2c8e5b7f9d01
+
+	/// Same advantage, formatted in thousands with a K suffix, for the cross-city chart
+	measure 'SH Advantage (K)' = DIVIDE ( [SH Advantage], 1000 )
+		formatString: #,0\K
+		displayFolder: 6 Cross-city
+		lineageTag: 4e9b2d70-8a1c-4f35-b6e2-91d0c7a3f5b8
+
 	column project_id
 		dataType: int64
 		formatString: 0

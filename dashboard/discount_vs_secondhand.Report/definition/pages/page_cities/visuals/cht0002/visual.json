@@ -43,11 +43,11 @@
                       "Entity": "Projects"
                     }
                   },
-                  "Property": "Gap A minus B"
+                  "Property": "Gap (K)"
                 }
               },
-              "queryRef": "Projects.Gap A minus B",
-              "nativeQueryRef": "Gap A minus B",
+              "queryRef": "Projects.Gap (K)",
+              "nativeQueryRef": "Gap (K)",
               "displayName": "הפער (₪)"
             }
           ]
@@ -63,7 +63,7 @@
                     "Entity": "Projects"
                   }
                 },
-                "Property": "Gap A minus B"
+                "Property": "Gap (K)"
               }
             },
             "direction": "Descending"
@@ -117,7 +117,7 @@
             "labelDisplayUnits": {
               "expr": {
                 "Literal": {
-                  "Value": "1000D"
+                  "Value": "1D"
                 }
               }
             },
@@ -164,6 +164,13 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
                 }
               }
             }

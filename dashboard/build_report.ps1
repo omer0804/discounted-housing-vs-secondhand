@@ -14,7 +14,7 @@ function Lit($v) { [ordered]@{ expr = [ordered]@{ Literal = [ordered]@{ Value = 
 function Str($s) { Lit ("'" + ($s -replace "'", "''") + "'") }
 function Col($e, $p) { [ordered]@{ Column = [ordered]@{ Expression = [ordered]@{ SourceRef = [ordered]@{ Entity = $e } }; Property = $p } } }
 function Meas($p) { [ordered]@{ Measure = [ordered]@{ Expression = [ordered]@{ SourceRef = [ordered]@{ Entity = 'Projects' } }; Property = $p } } }
-$Names = @{ 'SH City' = 'עיר היד השנייה'; 'Cross Gap' = 'יתרון היד השנייה (₪, שלילי = הזכייה עדיפה)'; 'Distance Shown' = 'מרחק (ק"מ)'; 'NW B Shown' = 'הון נקי: יד שנייה'; 'SH Advantage' = 'יתרון היד השנייה (₪)'; 'V0 B' = 'מחיר יד שנייה ביום ההגרלה'; 'NW B' = 'הון נקי: יד שנייה'; 'NW A' = 'הון נקי: דירה בהנחה'; 'Gap A minus B' = 'הפער (₪)'; 'Break-even Years' = 'עדיף עד (שנים)'; 'Projects Count' = 'פרויקטים'; 'Discount Used' = 'אחוז ההנחה'; 'city' = 'עיר'; 'P0' = 'מחיר בהנחה'; 'V0' = 'מחיר יד שנייה'; 'VW' = 'שווי במסירה'; 'Paper Gain A' = 'רווח על הנייר'; 'A Rent Paid' = 'שכירות בהמתנה'; 'A Interest Paid' = 'ריבית: בהנחה'; 'B Interest Paid' = 'ריבית: יד שנייה'; 'Tax A' = 'מס רכישה: בהנחה'; 'Tax B' = 'מס: יד שנייה' }
+$Names = @{ 'SH City' = 'עיר היד השנייה'; 'Cross Gap' = 'יתרון היד השנייה (₪, שלילי = הזכייה עדיפה)'; 'Distance Shown' = 'מרחק (ק"מ)'; 'NW B Shown' = 'הון נקי: יד שנייה'; 'SH Advantage' = 'יתרון היד השנייה (₪)'; 'V0 B' = 'מחיר יד שנייה ביום ההגרלה'; 'NW B' = 'הון נקי: יד שנייה'; 'NW A' = 'הון נקי: דירה בהנחה'; 'Gap A minus B' = 'הפער (₪)'; 'Gap (K)' = 'הפער (₪)'; 'SH Advantage (K)' = 'יתרון היד השנייה (₪)'; 'Break-even Years' = 'עדיף עד (שנים)'; 'Projects Count' = 'פרויקטים'; 'Discount Used' = 'אחוז ההנחה'; 'city' = 'עיר'; 'P0' = 'מחיר בהנחה'; 'V0' = 'מחיר יד שנייה'; 'VW' = 'שווי במסירה'; 'Paper Gain A' = 'רווח על הנייר'; 'A Rent Paid' = 'שכירות בהמתנה'; 'A Interest Paid' = 'ריבית: בהנחה'; 'B Interest Paid' = 'ריבית: יד שנייה'; 'Tax A' = 'מס רכישה: בהנחה'; 'Tax B' = 'מס: יד שנייה' }
 function Proj($field, $e, $p) { $o = [ordered]@{ field = $field; queryRef = "$e.$p"; nativeQueryRef = $p }; if ($Names.ContainsKey($p)) { $o.displayName = $Names[$p] }; return $o }
 function PC($e, $p) { Proj (Col $e $p) $e $p }
 function PCA($e, $p) { $o = PC $e $p; $o.active = $true; return $o }
@@ -100,10 +100,10 @@ function GapChart($pageDir, $type, $x, $y, $w, $h, $z, $catE, $catP, $title, $so
   $name = NewId 'cht'
   $query = [ordered]@{ queryState = [ordered]@{
     Category = [ordered]@{ projections = @(PCA $catE $catP) }
-    Y = [ordered]@{ projections = @(PM 'Gap A minus B') }
+    Y = [ordered]@{ projections = @(PM 'Gap (K)') }
   } }
   if ($sortByMeasure) {
-    $query.sortDefinition = [ordered]@{ sort = @([ordered]@{ field = (Meas 'Gap A minus B'); direction = 'Descending' }); isDefaultSort = $true }
+    $query.sortDefinition = [ordered]@{ sort = @([ordered]@{ field = (Meas 'Gap (K)'); direction = 'Descending' }); isDefaultSort = $true }
   } else {
     $query.sortDefinition = [ordered]@{ sort = @([ordered]@{ field = (Col $catE $catP); direction = 'Ascending' }); isDefaultSort = $true }
   }
@@ -112,10 +112,10 @@ function GapChart($pageDir, $type, $x, $y, $w, $h, $z, $catE, $catP, $title, $so
     query = $query
     objects = [ordered]@{
       dataPoint = (ColorByMeasure)
-      labels = @([ordered]@{ properties = [ordered]@{ show = (Lit 'true'); labelDisplayUnits = (Lit '1000D'); labelPrecision = (Lit '0L') } })
+      labels = @([ordered]@{ properties = [ordered]@{ show = (Lit 'true'); labelDisplayUnits = (Lit '1D'); labelPrecision = (Lit '0L') } })
       legend = @([ordered]@{ properties = [ordered]@{ show = (Lit 'false') } })
       categoryAxis = @([ordered]@{ properties = [ordered]@{ showAxisTitle = (Lit 'false') } })
-      valueAxis = @([ordered]@{ properties = [ordered]@{ showAxisTitle = (Lit 'false') } })
+      valueAxis = @([ordered]@{ properties = [ordered]@{ showAxisTitle = (Lit 'false'); labelDisplayUnits = (Lit '1D') } })
     }
     visualContainerObjects = (TitleObj $title 14)
     drillFilterOtherVisuals = $true
@@ -229,10 +229,10 @@ function Bar2($pageDir, $x, $y, $w, $h, $z, $catE, $catP, $measure, $color, $tit
     }
     objects = [ordered]@{
       dataPoint = @([ordered]@{ properties = [ordered]@{ fill = [ordered]@{ solid = [ordered]@{ color = (Lit "'$color'") } } } })
-      labels = @([ordered]@{ properties = [ordered]@{ show = (Lit 'true'); labelDisplayUnits = (Lit '1000D'); labelPrecision = (Lit '0L') } })
+      labels = @([ordered]@{ properties = [ordered]@{ show = (Lit 'true'); labelDisplayUnits = (Lit '1D'); labelPrecision = (Lit '0L') } })
       legend = @([ordered]@{ properties = [ordered]@{ show = (Lit 'false') } })
       categoryAxis = @([ordered]@{ properties = [ordered]@{ showAxisTitle = (Lit 'false') } })
-      valueAxis = @([ordered]@{ properties = [ordered]@{ showAxisTitle = (Lit 'false') } })
+      valueAxis = @([ordered]@{ properties = [ordered]@{ showAxisTitle = (Lit 'false'); labelDisplayUnits = (Lit '1D') } })
     }
     visualContainerObjects = (TitleObj $title 14)
     drillFilterOtherVisuals = $true
@@ -267,7 +267,7 @@ Card $p4 20 210 520 130 5 'NW A' 'הון נקי ביום המסירה: הדיר�
 Card $p4 550 210 500 130 6 'Data Note' 'מקור' 12
 Slicer $p4 1060 210 260 80 9 'HomeCity' 'Home City' 'עיר מגורים (ריק = עיר הזכייה)' 'Dropdown' $null 'loose' $null
 Slicer $p4 1330 210 270 95 10 'Radius' 'Value' 'רדיוס (ק"מ)' $null (EqFilter 'Radius' 'Value' '75D') $false $null '75D'
-Bar2 $p4 20 350 1000 720 7 'SecondHandCity' 'SH City' 'SH Advantage' '#D85A30' 'ערים שבהן יד שנייה עדיפה: כמה יותר הון נקי (₪)'
+Bar2 $p4 20 350 1000 720 7 'SecondHandCity' 'SH City' 'SH Advantage (K)' '#D85A30' 'ערים שבהן יד שנייה עדיפה: כמה יותר הון נקי (₪)'
 Table2 $p4 1040 350 560 720 8 @((PC 'SecondHandCity' 'SH City'), (PM 'Cross Gap'), (PM 'Distance Shown'), (PM 'NW B Shown')) 'Cross Gap' 'כל הערים שאפשר להשוות'
 InputColumn $p4 $false
 # ---------- page 3: caveats ----------

@@ -43,11 +43,11 @@
                       "Entity": "Projects"
                     }
                   },
-                  "Property": "SH Advantage"
+                  "Property": "SH Advantage (K)"
                 }
               },
-              "queryRef": "Projects.SH Advantage",
-              "nativeQueryRef": "SH Advantage",
+              "queryRef": "Projects.SH Advantage (K)",
+              "nativeQueryRef": "SH Advantage (K)",
               "displayName": "יתרון היד השנייה (₪)"
             }
           ]
@@ -63,7 +63,7 @@
                     "Entity": "Projects"
                   }
                 },
-                "Property": "SH Advantage"
+                "Property": "SH Advantage (K)"
               }
             },
             "direction": "Descending"
@@ -103,7 +103,7 @@
             "labelDisplayUnits": {
               "expr": {
                 "Literal": {
-                  "Value": "1000D"
+                  "Value": "1D"
                 }
               }
             },
@@ -150,6 +150,13 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
                 }
               }
             }

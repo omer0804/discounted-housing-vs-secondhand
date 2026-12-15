@@ -56,7 +56,7 @@
                 "Version": 2,
                 "From": [
                   {
-                    "Name": "r",
+                    "Name": "s",
                     "Entity": "Radius",
                     "Type": 0
                   }
@@ -70,7 +70,7 @@
                           "Column": {
                             "Expression": {
                               "SourceRef": {
-                                "Source": "r"
+                                "Source": "s"
                               }
                             },
                             "Property": "Value"
