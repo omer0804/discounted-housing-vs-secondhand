@@ -228,8 +228,11 @@ table Projects
 		displayFolder: 3 Net worth
 		lineageTag: 2b861e59-f14f-4e4a-9b80-11b4e5c92519
 
-	/// Largest waiting period (1 to 7, within the data) for which the discounted apartment still comes out ahead
-	measure 'Break-even Years' = MAXX ( FILTER ( ALL ( WaitAxis[Wait Years] ), [Gap A minus B] > 0 ), WaitAxis[Wait Years] )
+	/// Largest waiting period up to which the discounted apartment wins in every year from 1: the streak ends at the first year (within the data) where second-hand is ahead or a path is not feasible
+	measure 'Break-even Years' =
+			VAR yrs = FILTER ( ALL ( WaitAxis[Wait Years] ), WaitAxis[Wait Years] <= [Max W With Data] )
+			VAR firstStop = MINX ( FILTER ( yrs, NOT ( [Gap A minus B] > 0 ) ), WaitAxis[Wait Years] )
+			RETURN MAXX ( FILTER ( yrs, ISBLANK ( firstStop ) || WaitAxis[Wait Years] < firstStop ), WaitAxis[Wait Years] )
 		formatString: 0
 		displayFolder: 3 Net worth
 		lineageTag: aadd382e-3b9f-45d4-914b-e231bb9c2cd7
@@ -318,27 +321,30 @@ table Projects
 		displayFolder: 4 Breakdown
 		lineageTag: 5b355473-138d-48be-ad2c-d9e2ff3f28b1
 
-	/// Value of the discounted apartment on delivery minus the price paid at the lottery (after grant) - the 'paper profit' often quoted in the media
-	measure 'Paper Gain A' = IF ( [Data OK], [VW] - ( [P0] - [Grant] ) )
+	/// Value of the discounted apartment on delivery minus what was paid for it (indexed payments to the developer, minus the grant, without tax) - the 'paper profit' often quoted in the media
+	measure 'Paper Gain A' = IF ( [Data OK], [VW] - ( [A Contractor Cost] - [Grant] ) )
 		formatString: #,0
 		displayFolder: 4 Breakdown
 		lineageTag: 391cbed4-e68d-471a-9ee7-b282c5ffcdbc
 
-	/// One-line answer for the main page
+	/// One-line answer for the main page. Historical: what would have been better for this lottery, not advice for today.
 	measure Verdict =
 			VAR a = [NW A]
 			VAR b = [NW B]
 			VAR be = [Break-even Years]
+			VAR gap = a - b
 			RETURN UNICHAR ( 8207 ) &
 			    SWITCH (
 			        TRUE (),
 			        ISBLANK ( [Y0] ) || ISBLANK ( [Selected City] ), "בחרו עיר אחת ושנת הגרלה אחת",
 			        NOT [Data OK], "אין נתוני מחירים עד שנת המסירה. אפשר לבחור עד " & [Max W With Data] & " שנות המתנה",
-			        ISBLANK ( a ) && ISBLANK ( b ), "שני המסלולים לא אפשריים בתקציב הזה",
-			        ISBLANK ( b ), "יד שנייה לא אפשרית בתקציב הזה: הדירה בהנחה היא הדרך לקנות",
-			        ISBLANK ( a ), "הדירה בהנחה לא אפשרית בתקציב הזה",
-			        a > b, "כדאי לחכות לדירה בהנחה" & IF ( NOT ISBLANK ( be ), ": עדיפה עד " & be & " שנות המתנה" ),
-			        "כדאי לקנות יד שנייה עכשיו"
+			        NOT [B City OK], "אין מספיק עסקאות יד שנייה ב" & [B City] & " בשנים האלה",
+			        ISBLANK ( a ) && ISBLANK ( b ), "שני המסלולים לא עוברים את בדיקת המימון במודל (מימון עד 75%, החזר חודשי עד התקציב)",
+			        ISBLANK ( b ), "יד שנייה לא עוברת את בדיקת המימון במודל (מימון עד 75%, החזר חודשי עד התקציב)",
+			        ISBLANK ( a ), "הדירה בהנחה לא עוברת את בדיקת המימון במודל (מימון עד 75%, החזר חודשי עד התקציב)",
+			        ABS ( gap ) < 20000, "בדיעבד, ההפרש בין המסלולים קטן (פחות מ-20K)",
+			        gap > 0, "בדיעבד, הדירה בהנחה הייתה עדיפה" & IF ( NOT ISBLANK ( be ), ", בכל שנות ההמתנה עד " & be ),
+			        "בדיעבד, יד שנייה ביום ההגרלה הייתה עדיפה"
 			    )
 		displayFolder: 5 Display
 		lineageTag: 7cca53f9-ca31-4355-b5f7-b17426c184ab
@@ -479,6 +485,42 @@ table Projects
 		formatString: #,0\K
 		displayFolder: 6 Cross-city
 		lineageTag: 4e9b2d70-8a1c-4f35-b6e2-91d0c7a3f5b8
+
+	/// What the winner pays the developer: 27% on the lottery, 63% over the construction years and 10% on delivery, each indexed to the construction input index (before the grant, without purchase tax)
+	measure 'A Contractor Cost' =
+			VAR y = [Y0]
+			VAR w = [W]
+			VAR P0 = [P0]
+			VAR idx0 = LOOKUPVALUE ( ConstructionIndex[avg_index], ConstructionIndex[Year], y )
+			VAR idxW = LOOKUPVALUE ( ConstructionIndex[avg_index], ConstructionIndex[Year], y + w )
+			VAR flows = SUMX ( GENERATESERIES ( 1, w, 1 ), 0.63 * P0 / w * LOOKUPVALUE ( ConstructionIndex[avg_index], ConstructionIndex[Year], y + [Value] ) / idx0 )
+			RETURN IF ( [Data OK], 0.27 * P0 + flows + 0.10 * P0 * idxW / idx0 )
+		formatString: #,0
+		displayFolder: 4 Breakdown
+		lineageTag: 7b2e3c40-9f65-4d30-bc83-2e4f5a6b7c93
+
+	/// The gap split into parts that add up to it: price difference, grant, purchase tax, rent, interest, and (in another city) the value on delivery
+	measure 'Gap Part' =
+			VAR part = SELECTEDVALUE ( GapParts[PartOrder] )
+			VAR v =
+			    SWITCH (
+			        part,
+			        1, [V0 B] - [A Contractor Cost],
+			        2, [Grant],
+			        3, [Tax B] - [Tax A],
+			        4, - [A Rent Paid],
+			        5, [B Interest Paid] - [A Interest Paid],
+			        6, [VW] - [VW B]
+			    )
+			RETURN IF ( NOT ISBLANK ( [Gap A minus B] ), v )
+		formatString: #,0
+		displayFolder: 4 Breakdown
+		lineageTag: 8c3f4d51-a076-4e41-cd94-3f5a6b7c8da4
+
+	measure 'Gap Part (K)' = DIVIDE ( [Gap Part], 1000 )
+		formatString: #,0"K"
+		displayFolder: 4 Breakdown
+		lineageTag: 9d405e62-b187-4f52-de05-4a6b7c8d9eb5
 
 	column project_id
 		dataType: int64

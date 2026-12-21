@@ -1,0 +1,240 @@
+{
+    "$schema":  "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+    "name":  "cht0022",
+    "position":  {
+                     "x":  530,
+                     "y":  370,
+                     "z":  11,
+                     "height":  600,
+                     "width":  500,
+                     "tabOrder":  11
+                 },
+    "visual":  {
+                   "visualType":  "waterfallChart",
+                   "query":  {
+                                 "queryState":  {
+                                                    "Category":  {
+                                                                     "projections":  [
+                                                                                         {
+                                                                                             "field":  {
+                                                                                                           "Column":  {
+                                                                                                                          "Expression":  {
+                                                                                                                                             "SourceRef":  {
+                                                                                                                                                               "Entity":  "GapParts"
+                                                                                                                                                           }
+                                                                                                                                         },
+                                                                                                                          "Property":  "Part"
+                                                                                                                      }
+                                                                                                       },
+                                                                                             "queryRef":  "GapParts.Part",
+                                                                                             "nativeQueryRef":  "Part",
+                                                                                             "displayName":  "רכיב",
+                                                                                             "active":  true
+                                                                                         }
+                                                                                     ]
+                                                                 },
+                                                    "Y":  {
+                                                              "projections":  [
+                                                                                  {
+                                                                                      "field":  {
+                                                                                                    "Measure":  {
+                                                                                                                    "Expression":  {
+                                                                                                                                       "SourceRef":  {
+                                                                                                                                                         "Entity":  "Projects"
+                                                                                                                                                     }
+                                                                                                                                   },
+                                                                                                                    "Property":  "Gap Part (K)"
+                                                                                                                }
+                                                                                                },
+                                                                                      "queryRef":  "Projects.Gap Part (K)",
+                                                                                      "nativeQueryRef":  "Gap Part (K)",
+                                                                                      "displayName":  "רכיב בפער (₪)"
+                                                                                  }
+                                                                              ]
+                                                          }
+                                                },
+                                 "sortDefinition":  {
+                                                        "sort":  [
+                                                                     {
+                                                                         "field":  {
+                                                                                       "Column":  {
+                                                                                                      "Expression":  {
+                                                                                                                         "SourceRef":  {
+                                                                                                                                           "Entity":  "GapParts"
+                                                                                                                                       }
+                                                                                                                     },
+                                                                                                      "Property":  "Part"
+                                                                                                  }
+                                                                                   },
+                                                                         "direction":  "Ascending"
+                                                                     }
+                                                                 ],
+                                                        "isDefaultSort":  true
+                                                    }
+                             },
+                   "objects":  {
+                                   "labels":  [
+                                                  {
+                                                      "properties":  {
+                                                                         "show":  {
+                                                                                      "expr":  {
+                                                                                                   "Literal":  {
+                                                                                                                   "Value":  "true"
+                                                                                                               }
+                                                                                               }
+                                                                                  },
+                                                                         "labelDisplayUnits":  {
+                                                                                                   "expr":  {
+                                                                                                                "Literal":  {
+                                                                                                                                "Value":  "1D"
+                                                                                                                            }
+                                                                                                            }
+                                                                                               },
+                                                                         "labelPrecision":  {
+                                                                                                "expr":  {
+                                                                                                             "Literal":  {
+                                                                                                                             "Value":  "0L"
+                                                                                                                         }
+                                                                                                         }
+                                                                                            }
+                                                                     }
+                                                  }
+                                              ],
+                                   "legend":  [
+                                                  {
+                                                      "properties":  {
+                                                                         "show":  {
+                                                                                      "expr":  {
+                                                                                                   "Literal":  {
+                                                                                                                   "Value":  "false"
+                                                                                                               }
+                                                                                               }
+                                                                                  }
+                                                                     }
+                                                  }
+                                              ],
+                                   "categoryAxis":  [
+                                                        {
+                                                            "properties":  {
+                                                                               "showAxisTitle":  {
+                                                                                                     "expr":  {
+                                                                                                                  "Literal":  {
+                                                                                                                                  "Value":  "false"
+                                                                                                                              }
+                                                                                                              }
+                                                                                                 }
+                                                                           }
+                                                        }
+                                                    ],
+                                   "valueAxis":  [
+                                                     {
+                                                         "properties":  {
+                                                                            "showAxisTitle":  {
+                                                                                                  "expr":  {
+                                                                                                               "Literal":  {
+                                                                                                                               "Value":  "false"
+                                                                                                                           }
+                                                                                                           }
+                                                                                              },
+                                                                            "labelDisplayUnits":  {
+                                                                                                      "expr":  {
+                                                                                                                   "Literal":  {
+                                                                                                                                   "Value":  "1D"
+                                                                                                                               }
+                                                                                                               }
+                                                                                                  }
+                                                                        }
+                                                     }
+                                                 ],
+                                   "sentimentColors":  [
+                                                           {
+                                                               "properties":  {
+                                                                                  "increaseFill":  {
+                                                                                                       "solid":  {
+                                                                                                                     "color":  {
+                                                                                                                                   "expr":  {
+                                                                                                                                                "Literal":  {
+                                                                                                                                                                "Value":  "\u0027#1D9E75\u0027"
+                                                                                                                                                            }
+                                                                                                                                            }
+                                                                                                                               }
+                                                                                                                 }
+                                                                                                   },
+                                                                                  "decreaseFill":  {
+                                                                                                       "solid":  {
+                                                                                                                     "color":  {
+                                                                                                                                   "expr":  {
+                                                                                                                                                "Literal":  {
+                                                                                                                                                                "Value":  "\u0027#D85A30\u0027"
+                                                                                                                                                            }
+                                                                                                                                            }
+                                                                                                                               }
+                                                                                                                 }
+                                                                                                   },
+                                                                                  "totalFill":  {
+                                                                                                    "solid":  {
+                                                                                                                  "color":  {
+                                                                                                                                "expr":  {
+                                                                                                                                             "Literal":  {
+                                                                                                                                                             "Value":  "\u0027#5F5E5A\u0027"
+                                                                                                                                                         }
+                                                                                                                                         }
+                                                                                                                            }
+                                                                                                              }
+                                                                                                }
+                                                                              }
+                                                           }
+                                                       ]
+                               },
+                   "visualContainerObjects":  {
+                                                  "title":  [
+                                                                {
+                                                                    "properties":  {
+                                                                                       "show":  {
+                                                                                                    "expr":  {
+                                                                                                                 "Literal":  {
+                                                                                                                                 "Value":  "true"
+                                                                                                                             }
+                                                                                                             }
+                                                                                                },
+                                                                                       "text":  {
+                                                                                                    "expr":  {
+                                                                                                                 "Literal":  {
+                                                                                                                                 "Value":  "\u0027מאיפה בא הפער (₪)\u0027"
+                                                                                                                             }
+                                                                                                             }
+                                                                                                },
+                                                                                       "fontSize":  {
+                                                                                                        "expr":  {
+                                                                                                                     "Literal":  {
+                                                                                                                                     "Value":  "14D"
+                                                                                                                                 }
+                                                                                                                 }
+                                                                                                    },
+                                                                                       "alignment":  {
+                                                                                                         "expr":  {
+                                                                                                                      "Literal":  {
+                                                                                                                                      "Value":  "\u0027right\u0027"
+                                                                                                                                  }
+                                                                                                                  }
+                                                                                                     }
+                                                                                   }
+                                                                }
+                                                            ],
+                                                  "subTitle":  [
+                                                                   {
+                                                                       "properties":  {
+                                                                                          "show":  {
+                                                                                                       "expr":  {
+                                                                                                                    "Literal":  {
+                                                                                                                                    "Value":  "false"
+                                                                                                                                }
+                                                                                                                }
+                                                                                                   }
+                                                                                      }
+                                                                   }
+                                                               ]
+                                              },
+                   "drillFilterOtherVisuals":  true
+               }
+}

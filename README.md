@@ -1,117 +1,110 @@
-<div dir="rtl">
+# Won a discounted apartment: wait for it, or buy second-hand now?
 
-# זכית בדירה בהנחה. לחכות, או לקנות יד שנייה עכשיו?
+*[עברית](README.he.md) (full write-up, with more detail on every decision)*
 
-**מחיר למשתכן** היא תוכנית ממשלתית שבה חסרי דירה נרשמים להגרלה, והזוכים קונים דירה חדשה מקבלן במחיר נמוך ממחיר השוק. החיסרון: הדירה עוד לא בנויה. הזוכה מחכה כמה שנים עד שמקבל את המפתח, ובינתיים ממשיך לשלם שכירות.
+A self-contained data analysis project, built in two days for my Junior Data Analyst portfolio. It shows how I take a question from people's lives to a model, the data behind it, and an interactive dashboard.
 
-החלופה היא לוותר על הזכייה ולקנות דירת יד שנייה כבר היום. אז מפסיקים לשלם שכירות מיד, והדירה מתחילה לעלות בערך מהיום הראשון. אבל משלמים עליה מחיר שוק מלא.
+**Tools:** Power Query · PostgreSQL · Power BI (DAX, PBIP) · PowerShell · Claude Code
 
-אז מה עדיף? כדי לענות, השוויתי את שתי הדרכים לפי **ההון הנקי ביום המסירה**: כמה שווה הדירה ביום שהזוכה מקבל את המפתח, פחות מה שעוד נשאר לשלם למשכנתא, ופחות כל הכסף שהלך ולא יחזור (שכירות, ריבית, מס רכישה). את החישוב עשיתי על 433 פרויקטים אמיתיים ב-31 ערים, מהגרלות של 2016 עד 2020, עם מחירי השוק שנמדדו בפועל עד 2024.
+## The question
 
-![השוואת ערים](docs/images/cities.png)
+Israel's *Mechir LaMishtaken* ("price for the resident") program sells new apartments to first-time buyers by lottery, below market price. The catch is that the apartment has not been built yet. The winner waits several years for the keys and keeps paying rent in the meantime.
 
-*השוואת ערים לפרופיל אחד: בכל עיר, כמה יותר הון נקי השאירה הזכייה לעומת יד שנייה באותה עיר.*
+The alternative is to give up the win and buy a second-hand apartment today, at full market price.
 
-## ממצאים
+**Which one leaves the buyer better off, and for how many years of waiting does the discount still pay?** I compare both paths by **net worth on the delivery day**: the apartment's value, minus the remaining mortgage, minus money that is gone for good (rent, interest, purchase tax).
 
-אין תשובה אחת שנכונה לכולם. התוצאה תלויה בכמה כסף יש לזוכה, כמה הוא משלם על שכירות, כמה זמן יחכה ובאיזו עיר זכה. לכן הדשבורד מחשב אותה לכל משתמש בנפרד, לפי הנתונים שהוא מזין. ובכל זאת, בכל הפרופילים שבדקתי חזרו ארבעה דברים:
+**Scope:** 425 real lottery projects in 29 cities, mostly from 2016–2020 lotteries. Price growth is measured from 62,533 second-hand deals up to 2024. This is a retrospective analysis of what would have paid off, not a forecast.
 
-**1. לפעמים ההחלטה הנכונה היא לוותר על הזכייה ולקנות בעיר שכנה.**
-השאלה "לחכות או לא" מסתירה שאלה גדולה יותר: באיזו עיר לקנות. בערים שהמחירים בהן עולים לאט, קנייה של יד שנייה בעיר סמוכה, שהמחירים בה עלו מהר יותר, השאירה לא פעם יותר כסף מהזכייה עצמה. כדי שההשוואה תהיה הוגנת, הדשבורד מציע רק ערים בטווח נסיעה שהמשתמש בוחר מהעיר שבה הוא גר. דוגמאות מהפרופילים:
-- זוג שזכה בראשון לציון: יד שנייה בהרצלייה, 23 ק"מ משם, הייתה משאירה להם כ-290,000 ש"ח יותר מהזכייה.
-- זוג שזכה בנהרייה אבל עובד בחיפה: יד שנייה בכפר יונה הייתה משאירה להם כ-240,000 ש"ח יותר.
+![City comparison page](docs/images/01_cities.png)
 
-**2. זמן ההמתנה מכריע, והשכירות היא המחיר שלו.**
-כל שנת המתנה עולה לזוכה בערך שנה של שכירות, בזמן שקונה היד השנייה כבר גר בדירה שלו. בהמתנה קצרה, הדירה בהנחה מנצחת כמעט בכל עיר. כל שנה נוספת שוחקת את היתרון, ובהמתנה ארוכה התמונה מתהפכת בחלק גדול מהערים. ככל שהשכירות גבוהה יותר, ההיפוך מגיע מוקדם יותר.
+*City comparison page (the dashboard is in Hebrew). 2017 lotteries, 7 years of waiting, default profile. Each bar is a city: net worth on delivery day with the discounted apartment minus second-hand bought on lottery day. Green means waiting paid off (6 cities), orange means second-hand did (6 cities). Cities with no bar lack a comparison: one path fails the financing check, or there is not enough data. Inputs are on the right.*
 
-**3. "הרווח על הנייר" מטעה.**
-ביום המסירה, הדירה בהנחה שווה הרבה יותר ממה ששילמו עליה, וקל לראות בפער הזה את הרווח. אבל הרווח האמיתי הוא מה שנשאר אחרי השכירות והריבית ששולמו בשנות ההמתנה, וזה בדרך כלל רק חלק קטן ממנו.
+## Key findings
 
-**4. לחלק מהזוכים אין באמת בחירה.**
-מי שיש לו הון עצמי נמוך, או מי שזכה בעיר יקרה, לא יכול לקבל משכנתא לדירת יד שנייה במחיר שוק. בשבילו הזכייה היא לא העסקה הטובה יותר, אלא הדרך היחידה לקנות דירה.
+*Default profile: 400K NIS equity, a 6,000 NIS monthly housing budget, rent of 4,500 NIS growing 4% a year, a 100 sqm apartment, a 29% discount.*
 
-### פרופילים שהפתיעו אותנו
+1. **Waiting time decides, and rent is its price.** With 4 years of waiting, the discounted apartment comes out ahead in all 39 city-year groups where both paths pass the financing check. After 7 years it wins in only 7 of 14. At 6,500 NIS rent, it stops winning anywhere after 6 years.
+2. **"Which city" can matter more than "whether to wait".** A Rishon LeZion winner (2017, 5 years, high rent) still beats second-hand in Rishon by about 81K NIS. But second-hand in Herzliya, 23 km away, would have left about 289K NIS more.
+3. **The "paper gain" is misleading.** An Ashkelon 2017 winner sees a gain of about 400K NIS on paper (value on delivery minus what was paid). The real advantage over buying second-hand is about 209K NIS.
+4. **With low equity, second-hand doesn't pass the 75% financing limit.** For those buyers, the discounted apartment is the path that passes the model's check, since its price is paid in installments during construction.
 
-- **ראשון לציון 2017, שכירות גבוהה וחמש שנות המתנה:** מול קנייה של יד שנייה בראשון לציון עצמה, הדירה בהנחה עדיין ניצחה, אבל רק בכ-80,000 ש"ח.
-- **בית שמש 2019, חמש שנות המתנה:** מול יד שנייה בבית שמש, יתרון של כ-85,000 ש"ח, וחמש שנים הן בדיוק הגבול. כל עיכוב בבנייה כבר הופך את התוצאה.
-- **אשקלון 2017, ארבע שנות המתנה:** מול יד שנייה באשקלון, הזכייה עדיפה בכ-209,000 ש"ח. אבל מול יד שנייה בקריית מלאכי, 18 ק"מ משם, היא מפסידה בכ-49,000 ש"ח (זה הפרופיל שבצילום המסך למטה).
+**An insight from the model.** Within the same city, both apartments start at the same market value and grow at the same rate. So the value on delivery cancels out of the gap. Fast price growth raises both paths' net worth, but not the advantage of either one. The gap comes from the discount, the grant, purchase tax, rent and interest, and the dashboard's waterfall chart shows that split. Comparing against another city is different: there, each city's growth rate enters the decision.
 
-יתרון של 80,000 עד 100,000 ש"ח נשמע הרבה, אבל צריך לזכור שבמחיר למשתכן הדירה נמסרת במפרט בסיסי. חלק מהסכום הזה הולך בדרך כלל על שדרוגים (מטבח, ריצוף, ארונות) שבדירת יד שנייה כבר קיימים. כשמביאים את זה בחשבון, היתרון של הזכייה בפרופילים האלה קטן עוד יותר. המודל לא כולל את עלות השדרוגים, כי אין לה מקור נתונים אחיד.
+### Three stories from the dashboard
 
-![יד שנייה בעיר אחרת](docs/images/cross_city.png)
+**Where the gap comes from: Ashkelon, 2017, 4 years of waiting (default profile)**
 
-*בצילומי המסך: פרופיל לדוגמה. בדשבורד כל משתמש מזין את הנתונים שלו בסליידרים שמימין, ובוחר את העיר שבה זכה, את העיר שבה הוא גר ואת טווח הנסיעה.*
+![One city page, Ashkelon](docs/images/02_city_waterfall.png)
 
-## איך חישבנו
+*Net worth on delivery day: 842,601 NIS with the discounted apartment against 633,641 NIS with second-hand, a gap of 208,960 NIS. The waterfall (middle) splits the gap: +330K from the discount, +40K from the periphery grant, −229K of rent paid while waiting, +68K of interest saved. "Value on delivery" is 0, because in the same city both apartments grow at the same rate. On the left, the gap by years of waiting: it shrinks every year but stays positive up to 7.*
 
-**כמה הזוכה שילם.** המחיר למ"ר באתר ההגרלות, ועליו מע"מ (17%) והצמדה למדד תשומות הבנייה עד יום ההגרלה. ביישובי פריפריה מורידים את המענק הממשלתי (40,000 או 60,000 ש"ח). מכפילים בגודל הדירה שהמשתמש בוחר.
+**When waiting stops paying: Afula, 2017, 6 years of waiting (default profile)**
 
-**כמה הדירה שווה בשוק.** המחיר ששולם, חלקי 1 פחות אחוז ההנחה (29%, ראו בהמשך). זה גם המחיר של דירת היד השנייה החלופית ביום ההגרלה.
+![One city page, Afula](docs/images/03_flip.png)
 
-**בכמה עלו המחירים.** לכל עיר ושנה, חציון המחיר למ"ר בעסקאות יד שנייה בבניינים בני 2 עד 15 שנה, מקובץ העסקאות הממשלתי. משנת ההגרלה ועד יום המסירה, שתי הדירות עולות לפי הקצב הזה.
+*The same page for Afula. Waiting pays off up to 4 years (+63K), is about even at 5, and at 6 years second-hand comes out ahead by 57,739 NIS. Six years of rent (−358K) outweigh the discount. Construction delays are exactly the risk this shows.*
 
-**התשלומים בזמן הבנייה.** לפי ההסדר האחיד של משרד השיכון: 27% בחתימה, 63% בתשלומים שווים לאורך הבנייה ו-10% במסירה. כל תשלום יוצא קודם מההון העצמי, ואחר כך ממשכנתא. בזמן הבנייה הזוכה משלם גם שכירות וגם החזרי משכנתא.
+**Maybe buy somewhere else: won in Rishon LeZion, 2017**
 
-**המשכנתא.** הריבית של כל שנה היא הממוצע של בנק ישראל למשכנתאות חדשות לא צמודות באותה שנה. מסלול שבו ההחזר החודשי גבוה ממה שהמשתמש יכול לשלם, או שבו המשכנתא גבוהה מ-75% משווי הדירה (המגבלה של בנק ישראל), מסומן "לא אפשרי".
+![Second-hand in another city page](docs/images/04_cross_city.png)
 
-**מס רכישה.** לפי מדרגות הדירה היחידה בשנת הקנייה. הדירה בהנחה זולה יותר, ולכן נופלת לעיתים קרובות מתחת לסף הפטור.
+*Profile: 650K NIS equity, a 9,000 NIS monthly budget, rent of 6,500 NIS, 5 years of waiting, cities up to 75 km away (air distance). The win still beats second-hand in Rishon itself. But in 12 of the 33 cities within reach, second-hand on lottery day would have left more. Herzliya, 23 km away, would have left 289,319 NIS more. In hindsight: past growth picks the winner, and it may not repeat.*
 
-**ההשוואה.** שתי הדרכים מקבלות אותו תקציב חודשי. מה שלא הולך על דיור נחסך ונכנס להון הנקי. החזר קרן המשכנתא לא נחשב הוצאה, כי הוא מקטין את החוב באותו סכום.
+## How I built it
 
-**איך מדדנו את ההנחה.** התוצאה תלויה מאוד בשאלה בכמה זול מחיר למשתכן ממחיר השוק. המקור המקובל, מרכז המחקר של הכנסת, מדבר על 21% בממוצע, ולכן רציתי למדוד את ההנחה ישירות מהנתונים:
-- **מציאת הבניינים:** אספתי את מספרי הגוש והחלקה של מגרשי התוכנית מאתר המכרזים של רשות מקרקעי ישראל, ומצאתי בקובץ העסקאות הממשלתי 1,848 עסקאות באותם מגרשים.
-- **ההשוואה:** באותם בניינים יש גם דירות שהקבלן מכר בשוק החופשי. השוויתי את מה ששילמו הזוכים למה ששילמו הקונים האחרים. ההנחה יצאה 29%, ובבדיקת רגישות נשארה בין 26% ל-31%.
-- **הסבר אחר שבדקתי:** אולי הפער נובע מכך שכל מקור מודד את שטח הדירה אחרת. בדקתי, וההסבר הזה לא מחזיק.
-
-פירוט: [docs/true_discount_check_2026-12-15.md](docs/true_discount_check_2026-12-15.md) · [docs/model_spec.md](docs/model_spec.md)
-
-## איך זה נבנה
-
-| שלב | מה עשיתי | דוגמה לבעיה שפתרתי |
+| Step | What I did | A problem I solved |
 |---|---|---|
-| **EDA** (חקירת הנתונים) | פרופיל של קובץ העסקאות הממשלתי: מה יש בכל עמודה, כמה חסר, מה נראה חשוד. היסטוגרמות של המחיר, המחיר למ"ר והשטח, כדי לבדוק את צורת ההתפלגות ולמצוא ערכים קיצוניים | עמודת מספר החדרים ריקה לגמרי, ועמודה בשם `dealnature` היא בפועל שטח הדירה. לכן עברתי להשוות מחיר למ"ר |
-| **Power Query** (ניקוי) | שתי טבלאות נקיות: עסקאות יד שנייה (62,533 עסקאות) ופרויקטים בהנחה (1,399 פרויקטים). הסרת כפילויות, השארת דירות מגורים בלבד, סינון ערכים לא הגיוניים, המרת מחירים ותאריכים שנשמרו כטקסט | 11.6% מהשורות היו כפולות, והיו עסקאות שגויות של מיליארדי שקלים |
-| **PostgreSQL** (SQL) | טבלאות לנתונים הנקיים ולטבלאות העזר (מדד, ריבית, מס רכישה), ומעליהן views: קצב עליית המחירים לכל עיר ושנה, ריבית שנתית, הפרויקטים שנכנסים לניתוח, ומחיר הקנייה המוצמד לכל פרויקט | כדי שחציון המחיר בכל עיר ושנה יהיה יציב, דרשתי לפחות 30 עסקאות בכל שנה. בדרישה לכל 9 השנים נפלו ערים שחסרה להן רק שנה לפני ההגרלה, ולכן עברתי לבדוק רק משנת ההגרלה והלאה. זה החזיר 4 ערים ו-20 פרויקטים |
-| **Power BI** (דשבורד) | מודל DAX שמדמה את שתי הדרכים שנה אחר שנה, ו-4 עמודי דשבורד | המודל הציע לזוכה מנהרייה לקנות באילת. לכן הוספתי טווח נסיעה מהעיר שבה הוא גר |
+| **EDA** | Profiled the government real-estate deals file: columns, missing values, distributions, outliers | The "rooms" column is empty, and `dealnature` is actually the floor area, so I compared prices per sqm |
+| **Power Query** | Cleaned 62,533 second-hand deals and 1,399 lottery projects: deduplication, residential types only, plausible area and price | 11.6% of rows were duplicates, and some deals were recorded at billions of NIS |
+| **PostgreSQL** | Views for yearly price growth by city, mortgage rates, the projects in scope and the indexed purchase price | Requiring 30 deals in *every* year dropped cities missing one year before their lotteries. Checking only from the lottery year on brought back 4 cities and 20 projects |
+| **Power BI** | A DAX model that simulates both paths year by year, and 4 report pages generated by a script (PBIP) | The model suggested that a Nahariya winner buy in Eilat, so I added a maximum distance from where the user lives |
 
-ההחלטות האנליטיות המלאות, עם החלופות והנימוקים: [docs/model_spec.md](docs/model_spec.md).
+**Data funnel:** 1,399 clean projects → 725 *Mechir LaMishtaken* projects with a matched city → 433 in cities with at least 30 qualifying deals in every year from the lottery to 2024 → 425 in 29 cities with a price on the lottery site (403 of them from 2016–2020).
 
-## עבודה עם AI
+## Method in brief
 
-עבדתי עם Claude Code, בחלוקה ברורה:
-- **מה עשה Claude:** סוכנים אספו נתונים מאתרים ציבוריים (מחירי הפרויקטים, מדדים, ריביות, קואורדינטות של ערים), Claude כתב את מדדי ה-DAX ואת הסקריפט שבונה את עמודי הדשבורד, והריץ בדיקות על התוצאות.
-- **מה עשיתי אני:** את הניקוי ב-Power Query ואת רוב שאילתות ה-SQL כתבתי בעצמי. את השאלה, את המדד ואת ההחלטות האנליטיות קבעתי אני.
+- **Price paid:** the lottery-site price per sqm, plus 17% VAT, indexed to the construction input index, minus the periphery grant.
+- **Market value:** price paid / (1 − discount). Both apartments then grow at the city's median second-hand price growth (buildings 2–15 years old).
+- **Construction payments:** 27% at signing, 63% in equal yearly payments, 10% on delivery. They come from equity first, then from the mortgage.
+- **Mortgage:** the Bank of Israel average unindexed rate for each year, over 30 years. The financing check is a 75% limit and a monthly payment within the budget.
+- **Same budget for both paths:** whatever is not spent on housing is saved.
 
-לא כל הצעה התקבלה. כמה דוגמאות:
-- **ריבית המשכנתא:** Claude הציע לחשב לפי מסלול קבועה לא צמודה. דחיתי, כי בשנים של התוכנית מעטים בחרו במסלול הזה והוא היה יקר יותר. בחרתי בממוצע הרשמי של בנק ישראל לכל המשכנתאות הלא צמודות.
-- **מחיר מטרה:** Claude קבע שהמחיר באתר ההגרלות הוא מחיר שוק מלא, לפני ההנחה. ערכתי בדיקה וגיליתי שהמחיר באתר אמנם לפני ההנחה לזוכה, אבל כבר נמוך ממחיר השוק, ולכן תיקנו את החישוב.
-- **כיסוי קובץ העסקאות:** התוכנית המקורית הניחה שקובץ העסקאות מכיל את כל העסקאות בארץ. ערערתי על ההנחה, והבדיקה הראתה שהוא מכיל רק כ-40% עד 70% מהן. מכאן ההחלטה להשתמש בו רק לקצב עליית המחירים, ולא למחירים עצמם.
-- **השוואה בין ערים:** במקור השווינו רק בתוך אותה עיר. ההשוואה לעיר אחרת הייתה רעיון שלי, והיא הובילה לממצא הכי חשוב בפרויקט.
+**The discount.** The Knesset Research Center cites 21% on average. I matched 1,848 deals on the program's own parcels, using Israel Land Authority tender data, and compared winners' prices with free-market sales in the same buildings and year: about 29%. Because the split into winners and market buyers uses price itself, and there are only 18 comparisons, this is a research estimate. Other thresholds move it, mostly upward. The dashboard also offers 21% and a manual value. The check is reproducible: [analysis/true_discount_check.ps1](analysis/true_discount_check.ps1).
 
-בנוסף, כל מספר נבדק מול מקור עצמאי, והנתונים הגולמיים נשמרו כמו שהם, עם המקור ותאריך האיסוף.
+## Limitations, and which way they push
 
-## הסתייגויות והסברים
+- **Waiting time is a user input**, because there is no public source for delivery dates. Construction delays add rent and shrink the discounted apartment's advantage.
+- **No cash-flow check during construction.** When rent plus mortgage payments exceed the budget, savings go negative at no financing cost, which flatters the discounted path for tight budgets. No grace period is modelled either; one would push the other way.
+- **The financing check is an approximation.** Real lending also involves appraisal, minimum equity and payment-to-income tests.
+- **Costs that are not included:** upgrades, maintenance, insurance, fees, and return on savings. Program apartments come with a basic finish, so upgrades reduce their edge.
+- **Data coverage:** the deals file covers about 40%–70% of transactions. The 30-deal threshold leaves out many periphery towns. Discounted projects are often on the city edge and may appreciate differently.
+- **Hindsight:** in the cross-city comparison, the winning city is picked using past prices, and its edge may not repeat.
 
-- **זמן ההמתנה הוא קלט של המשתמש, ולא נתון.** אין מקור ציבורי עם מועדי המסירה של כל פרויקט. עדיף לתת למשתמש לבחור מאשר להמציא מספר. בנוסף, הדשבורד מראה עד כמה שנים ההמתנה עוד משתלמת, וכך כל זוכה יכול להשוות את זה לעיכוב שהוא צופה.
-- **קובץ העסקאות חלקי:** הוא מכיל כ-40% עד 70% מעסקאות המגורים. אני משתמש בו רק כדי למדוד בכמה עלו המחירים בכל עיר משנה לשנה, ולא כדי לקבוע מחיר של דירה מסוימת. לשאלה הזו המדגם גדול מספיק, וזה המקור הרשמי היחיד.
-- **הרבה ערי פריפריה בחוץ:** עיר נכנסת לניתוח רק אם יש בה לפחות 30 עסקאות יד שנייה בשנה. עם פחות עסקאות, חציון המחיר קופץ משנה לשנה במקרה, וקצב עלייה שגוי היה מעוות את כל התוצאה של העיר. עדיף להוציא עיר מאשר לתת לה תשובה לא אמינה.
-- **ההשוואה היא לדירות יד שנייה בנות 2 עד 15 שנה, ולא לדירות חדשות.** החלופה הכלכלית של הזוכה היא לקנות דירה קיימת כבר היום, ולא דירה חדשה מהקבלן, שגם עליה היה צריך לחכות. הגבלתי ל-15 שנה כדי לא להשוות לדירות ישנות מדי, ששונות מדירה חדשה במפרט ובמצב.
-- **מיקום ומפרט:** פרויקטים של מחיר למשתכן נבנים לא פעם בשולי העיר ובמפרט בסיסי, כך שהערך שלהם עשוי לעלות אחרת מהממוצע בעיר. את ההנחה עצמה מדדתי בבניינים של התוכנית, כך שההבדל במיקום כבר נכלל בה. ההבדל בקצב העלייה אחרי זה נשאר שאלה פתוחה.
+Full list with explanations: [docs/review_changes_2026-12-16.md](docs/review_changes_2026-12-16.md).
 
-## כלים ומבנה
+## Working with AI
 
-**כלים:** Power Query, PostgreSQL, Power BI (DAX, PBIP), PowerShell, Claude Code.
+- **What I did:** I set the question, the metric, the analytic decisions and the scope. I did the cleaning in Power Query and wrote most of the SQL.
+- **What Claude Code did:** collected public data with agents, wrote the DAX measures and the report generator, and ran checks.
+- **What ChatGPT and Codex did:** an independent review. They opened issues on the repo, re-derived numbers and challenged assumptions.
+
+**Recommendations I rejected or changed:**
+- **Mortgage track:** Claude suggested the fixed unindexed track. I chose the official average of all unindexed mortgages, because few borrowers took the fixed track in those years.
+- **Coverage of the deals file:** the plan assumed the file has every deal. I questioned it, and it turned out to cover only about 40%–70%, so it is used only for price growth.
+- **Cross-city comparison:** this was my idea, and it led to the project's most interesting finding.
+- **Model scope:** after the review, an extended model was built, with a cash-flow check, detailed Bank of Israel financing rules and rate sensitivity. I kept the simpler model. The extensions turned it into a mortgage-eligibility check, which is not my question, and added assumptions that public sources can't support. They are documented as limitations instead.
+
+## Repository
 
 ```
-data/raw      נתונים גולמיים, כמו שנאספו
-data/clean    נתונים אחרי ניקוי
-SQL           10 שאילתות, לפי סדר ההרצה
-dashboard     הדשבורד (PBIP)
-docs          מפרט המודל, הבדיקות והתרחישים
+data/raw      raw data as collected (the ~200 MB deals files are not included)
+data/clean    cleaned tables
+SQL           10 queries; run order and loading in SQL/README.md
+analysis      reproducible discount check
+dashboard     Power BI report (PBIP); dashboard/build_report.ps1 regenerates the pages
+docs          model spec, discount check, profiles, scenarios, review notes
+tests         baseline results for regression checks
 ```
 
-**מקורות:** מאגר עסקאות הנדל"ן (odata.org.il), אתר ההגרלות של משרד השיכון, אתר המכרזים של רמ"י, הלמ"ס, בנק ישראל, רשות המסים, מרכז המחקר של הכנסת. קובצי העסקאות הגולמיים (כ-200MB) לא נכללים במאגר.
-
-**עוד:** [עשרה פרופילים לדוגמה](docs/profiles_2026-12-15.md) · [כ-60 תרחישים](docs/scenario_findings_2026-12-15.md)
-
-</div>
+**Sources:** the government real-estate deals database (odata.org.il), the Ministry of Housing lottery site, Israel Land Authority tenders, the Central Bureau of Statistics, Bank of Israel and the Israel Tax Authority.

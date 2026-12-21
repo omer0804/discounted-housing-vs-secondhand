@@ -1,0 +1,19 @@
+/// Parts of the gap, for the waterfall on the one-city page (see the Gap Part measure)
+table GapParts
+	lineageTag: 04b7253a-28a6-49c9-e5a6-b1d2e3f4a52c
+
+	column Part
+		lineageTag: 15c8364b-39b7-4ada-f6b7-c2e3f4a5b63d
+		isNameInferred
+		sourceColumn: [Part]
+		sortByColumn: PartOrder
+
+	column PartOrder
+		lineageTag: 26d9475c-4ac8-4beb-07c8-d3f4a5b6c74e
+		isNameInferred
+		sourceColumn: [PartOrder]
+
+	partition GapParts = calculated
+		mode: import
+		source = DATATABLE ( "Part", STRING, "PartOrder", INTEGER, { { "מחיר הקנייה", 1 }, { "מענק", 2 }, { "מס רכישה", 3 }, { "שכירות", 4 }, { "ריבית", 5 }, { "שווי במסירה", 6 } } )
+

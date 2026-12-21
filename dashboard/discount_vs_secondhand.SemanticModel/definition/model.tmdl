@@ -9,7 +9,7 @@ model Model
 
 annotation __PBI_TimeIntelligenceEnabled = 1
 
-annotation PBI_QueryOrder = ["RentGrowth","Projects","PriceGrowth","Rates","TaxBrackets","ConstructionIndex"]
+annotation PBI_QueryOrder = ["RentGrowth","Projects","PriceGrowth","Rates","TaxBrackets","ConstructionIndex","CityCoords","ProjectFolder"]
 
 annotation PBI_ProTooling = ["MCP-PBIModeling","DevMode"]
 
@@ -37,6 +37,7 @@ ref table SecondHandCity
 ref table CityCoords
 ref table HomeCity
 ref table Radius
+ref table GapParts
 
 ref cultureInfo en-US
 

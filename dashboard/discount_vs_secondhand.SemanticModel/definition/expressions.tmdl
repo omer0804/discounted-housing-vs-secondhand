@@ -1,0 +1,6 @@
+/// Folder of the project on this computer (change it after cloning the repository)
+expression ProjectFolder = "C:\Users\omer0\OneDrive\Desktop\Real-estate-data-analysis" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 37ea586d-5bd9-4cf9-18d9-e4a5b6c7d85f
+
+	annotation PBI_ResultType = Text
+
