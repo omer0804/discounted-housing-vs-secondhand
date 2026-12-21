@@ -1,0 +1,166 @@
+{
+    "$schema":  "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+    "name":  "tbl0042",
+    "position":  {
+                     "x":  1040,
+                     "y":  350,
+                     "z":  8,
+                     "height":  720,
+                     "width":  560,
+                     "tabOrder":  8
+                 },
+    "visual":  {
+                   "visualType":  "tableEx",
+                   "query":  {
+                                 "queryState":  {
+                                                    "Values":  {
+                                                                   "projections":  [
+                                                                                       {
+                                                                                           "field":  {
+                                                                                                         "Column":  {
+                                                                                                                        "Expression":  {
+                                                                                                                                           "SourceRef":  {
+                                                                                                                                                             "Entity":  "SecondHandCity"
+                                                                                                                                                         }
+                                                                                                                                       },
+                                                                                                                        "Property":  "SH City"
+                                                                                                                    }
+                                                                                                     },
+                                                                                           "queryRef":  "SecondHandCity.SH City",
+                                                                                           "nativeQueryRef":  "SH City",
+                                                                                           "displayName":  "עיר היד השנייה"
+                                                                                       },
+                                                                                       {
+                                                                                           "field":  {
+                                                                                                         "Measure":  {
+                                                                                                                         "Expression":  {
+                                                                                                                                            "SourceRef":  {
+                                                                                                                                                              "Entity":  "Projects"
+                                                                                                                                                          }
+                                                                                                                                        },
+                                                                                                                         "Property":  "Cross Gap"
+                                                                                                                     }
+                                                                                                     },
+                                                                                           "queryRef":  "Projects.Cross Gap",
+                                                                                           "nativeQueryRef":  "Cross Gap",
+                                                                                           "displayName":  "יתרון היד השנייה (₪, שלילי = הזכייה עדיפה)"
+                                                                                       },
+                                                                                       {
+                                                                                           "field":  {
+                                                                                                         "Measure":  {
+                                                                                                                         "Expression":  {
+                                                                                                                                            "SourceRef":  {
+                                                                                                                                                              "Entity":  "Projects"
+                                                                                                                                                          }
+                                                                                                                                        },
+                                                                                                                         "Property":  "Distance Shown"
+                                                                                                                     }
+                                                                                                     },
+                                                                                           "queryRef":  "Projects.Distance Shown",
+                                                                                           "nativeQueryRef":  "Distance Shown",
+                                                                                           "displayName":  "מרחק (ק\"מ)"
+                                                                                       },
+                                                                                       {
+                                                                                           "field":  {
+                                                                                                         "Measure":  {
+                                                                                                                         "Expression":  {
+                                                                                                                                            "SourceRef":  {
+                                                                                                                                                              "Entity":  "Projects"
+                                                                                                                                                          }
+                                                                                                                                        },
+                                                                                                                         "Property":  "NW B Shown"
+                                                                                                                     }
+                                                                                                     },
+                                                                                           "queryRef":  "Projects.NW B Shown",
+                                                                                           "nativeQueryRef":  "NW B Shown",
+                                                                                           "displayName":  "הון נקי: יד שנייה"
+                                                                                       }
+                                                                                   ]
+                                                               }
+                                                },
+                                 "sortDefinition":  {
+                                                        "sort":  [
+                                                                     {
+                                                                         "field":  {
+                                                                                       "Measure":  {
+                                                                                                       "Expression":  {
+                                                                                                                          "SourceRef":  {
+                                                                                                                                            "Entity":  "Projects"
+                                                                                                                                        }
+                                                                                                                      },
+                                                                                                       "Property":  "Cross Gap"
+                                                                                                   }
+                                                                                   },
+                                                                         "direction":  "Descending"
+                                                                     }
+                                                                 ],
+                                                        "isDefaultSort":  true
+                                                    }
+                             },
+                   "objects":  {
+                                   "total":  [
+                                                 {
+                                                     "properties":  {
+                                                                        "totals":  {
+                                                                                       "expr":  {
+                                                                                                    "Literal":  {
+                                                                                                                    "Value":  "false"
+                                                                                                                }
+                                                                                                }
+                                                                                   }
+                                                                    }
+                                                 }
+                                             ]
+                               },
+                   "visualContainerObjects":  {
+                                                  "title":  [
+                                                                {
+                                                                    "properties":  {
+                                                                                       "show":  {
+                                                                                                    "expr":  {
+                                                                                                                 "Literal":  {
+                                                                                                                                 "Value":  "true"
+                                                                                                                             }
+                                                                                                             }
+                                                                                                },
+                                                                                       "text":  {
+                                                                                                    "expr":  {
+                                                                                                                 "Literal":  {
+                                                                                                                                 "Value":  "\u0027כל הערים שאפשר להשוות\u0027"
+                                                                                                                             }
+                                                                                                             }
+                                                                                                },
+                                                                                       "fontSize":  {
+                                                                                                        "expr":  {
+                                                                                                                     "Literal":  {
+                                                                                                                                     "Value":  "14D"
+                                                                                                                                 }
+                                                                                                                 }
+                                                                                                    },
+                                                                                       "alignment":  {
+                                                                                                         "expr":  {
+                                                                                                                      "Literal":  {
+                                                                                                                                      "Value":  "\u0027right\u0027"
+                                                                                                                                  }
+                                                                                                                  }
+                                                                                                     }
+                                                                                   }
+                                                                }
+                                                            ],
+                                                  "subTitle":  [
+                                                                   {
+                                                                       "properties":  {
+                                                                                          "show":  {
+                                                                                                       "expr":  {
+                                                                                                                    "Literal":  {
+                                                                                                                                    "Value":  "false"
+                                                                                                                                }
+                                                                                                                }
+                                                                                                   }
+                                                                                      }
+                                                                   }
+                                                               ]
+                                              },
+                   "drillFilterOtherVisuals":  true
+               }
+}

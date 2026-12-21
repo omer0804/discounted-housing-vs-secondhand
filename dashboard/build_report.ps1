@@ -1,5 +1,6 @@
 ﻿# Builds the report pages (PBIR) for dashboard/discount_vs_secondhand.Report
-param([string]$Report = "C:\Users\omer0\OneDrive\Desktop\Real-estate-data-analysis\dashboard\discount_vs_secondhand.Report")
+# Run only while the PBIP report is closed in Power BI Desktop: it deletes and rewrites every page.
+param([string]$Report = (Join-Path $PSScriptRoot 'discount_vs_secondhand.Report'))
 $ErrorActionPreference = 'Stop'
 $def = Join-Path $Report 'definition'
 $pagesDir = Join-Path $def 'pages'
@@ -14,7 +15,7 @@ function Lit($v) { [ordered]@{ expr = [ordered]@{ Literal = [ordered]@{ Value = 
 function Str($s) { Lit ("'" + ($s -replace "'", "''") + "'") }
 function Col($e, $p) { [ordered]@{ Column = [ordered]@{ Expression = [ordered]@{ SourceRef = [ordered]@{ Entity = $e } }; Property = $p } } }
 function Meas($p) { [ordered]@{ Measure = [ordered]@{ Expression = [ordered]@{ SourceRef = [ordered]@{ Entity = 'Projects' } }; Property = $p } } }
-$Names = @{ 'SH City' = 'עיר היד השנייה'; 'Cross Gap' = 'יתרון היד השנייה (₪, שלילי = הזכייה עדיפה)'; 'Distance Shown' = 'מרחק (ק"מ)'; 'NW B Shown' = 'הון נקי: יד שנייה'; 'SH Advantage' = 'יתרון היד השנייה (₪)'; 'V0 B' = 'מחיר יד שנייה ביום ההגרלה'; 'NW B' = 'הון נקי: יד שנייה'; 'NW A' = 'הון נקי: דירה בהנחה'; 'Gap A minus B' = 'הפער (₪)'; 'Gap (K)' = 'הפער (₪)'; 'SH Advantage (K)' = 'יתרון היד השנייה (₪)'; 'Break-even Years' = 'עדיף עד (שנים)'; 'Projects Count' = 'פרויקטים'; 'Discount Used' = 'אחוז ההנחה'; 'city' = 'עיר'; 'P0' = 'מחיר בהנחה'; 'V0' = 'מחיר יד שנייה'; 'VW' = 'שווי במסירה'; 'Paper Gain A' = 'רווח על הנייר'; 'A Rent Paid' = 'שכירות בהמתנה'; 'A Interest Paid' = 'ריבית: בהנחה'; 'B Interest Paid' = 'ריבית: יד שנייה'; 'Tax A' = 'מס רכישה: בהנחה'; 'Tax B' = 'מס: יד שנייה' }
+$Names = @{ 'SH City' = 'עיר היד השנייה'; 'Cross Gap' = 'יתרון היד השנייה (₪, שלילי = הזכייה עדיפה)'; 'Distance Shown' = 'מרחק (ק"מ)'; 'NW B Shown' = 'הון נקי: יד שנייה'; 'SH Advantage' = 'יתרון היד השנייה (₪)'; 'V0 B' = 'מחיר יד שנייה ביום ההגרלה'; 'NW B' = 'הון נקי: יד שנייה'; 'NW A' = 'הון נקי: דירה בהנחה'; 'Gap A minus B' = 'הפער (₪)'; 'Gap (K)' = 'הפער (₪)'; 'SH Advantage (K)' = 'יתרון היד השנייה (₪)'; 'Break-even Years' = 'עדיף עד (שנים)'; 'Projects Count' = 'פרויקטים'; 'Discount Used' = 'אחוז ההנחה'; 'city' = 'עיר'; 'P0' = 'מחיר בהנחה'; 'V0' = 'מחיר יד שנייה'; 'VW' = 'שווי במסירה'; 'Paper Gain A' = 'רווח על הנייר'; 'A Rent Paid' = 'שכירות בהמתנה'; 'A Interest Paid' = 'ריבית: בהנחה'; 'B Interest Paid' = 'ריבית: יד שנייה'; 'Tax A' = 'מס רכישה: בהנחה'; 'Tax B' = 'מס: יד שנייה'; 'Gap Part (K)' = 'רכיב בפער (₪)'; 'Part' = 'רכיב'; 'A Contractor Cost' = 'תשלומים לקבלן (מוצמד)' }
 function Proj($field, $e, $p) { $o = [ordered]@{ field = $field; queryRef = "$e.$p"; nativeQueryRef = $p }; if ($Names.ContainsKey($p)) { $o.displayName = $Names[$p] }; return $o }
 function PC($e, $p) { Proj (Col $e $p) $e $p }
 function PCA($e, $p) { $o = PC $e $p; $o.active = $true; return $o }
@@ -138,6 +139,31 @@ function Table($pageDir, $x, $y, $w, $h, $z, $title) {
   }
   Save (Join-Path $pageDir "visuals\$name\visual.json") (Container $name $x $y $w $h $z $visual)
 }
+# Waterfall of the gap: the parts (GapParts table) add up to the gap, shown as the total bar
+function GapWaterfall($pageDir, $x, $y, $w, $h, $z, $title) {
+  $name = NewId 'cht'
+  $visual = [ordered]@{
+    visualType = 'waterfallChart'
+    query = [ordered]@{
+      queryState = [ordered]@{ Category = [ordered]@{ projections = @(PCA 'GapParts' 'Part') }; Y = [ordered]@{ projections = @(PM 'Gap Part (K)') } }
+      sortDefinition = [ordered]@{ sort = @([ordered]@{ field = (Col 'GapParts' 'Part'); direction = 'Ascending' }); isDefaultSort = $true }
+    }
+    objects = [ordered]@{
+      labels = @([ordered]@{ properties = [ordered]@{ show = (Lit 'true'); labelDisplayUnits = (Lit '1D'); labelPrecision = (Lit '0L') } })
+      legend = @([ordered]@{ properties = [ordered]@{ show = (Lit 'false') } })
+      categoryAxis = @([ordered]@{ properties = [ordered]@{ showAxisTitle = (Lit 'false') } })
+      valueAxis = @([ordered]@{ properties = [ordered]@{ showAxisTitle = (Lit 'false'); labelDisplayUnits = (Lit '1D') } })
+      sentimentColors = @([ordered]@{ properties = [ordered]@{
+        increaseFill = [ordered]@{ solid = [ordered]@{ color = (Lit "'#1D9E75'") } }
+        decreaseFill = [ordered]@{ solid = [ordered]@{ color = (Lit "'#D85A30'") } }
+        totalFill = [ordered]@{ solid = [ordered]@{ color = (Lit "'#5F5E5A'") } }
+      } })
+    }
+    visualContainerObjects = (TitleObj $title 14)
+    drillFilterOtherVisuals = $true
+  }
+  Save (Join-Path $pageDir "visuals\$name\visual.json") (Container $name $x $y $w $h $z $visual)
+}
 function MultiCard($pageDir, $x, $y, $w, $h, $z, $measures, $title) {
   $name = NewId 'mrc'
   $visual = [ordered]@{
@@ -151,7 +177,7 @@ function MultiCard($pageDir, $x, $y, $w, $h, $z, $measures, $title) {
 function TextBox($pageDir, $x, $y, $w, $h, $z, $paras) {
   $name = NewId 'txt'
   $ps = foreach ($p in $paras) {
-    $size = if ($p.size) { $p.size } else { '15pt' }
+    $size = if ($p.size) { $p.size } else { '13pt' }
     $style = [ordered]@{ fontSize = $size }
     if ($p.bold) { $style.fontWeight = 'bold' }
     [ordered]@{ textRuns = @([ordered]@{ value = ([string][char]0x200F + $p.text + [char]0x200F); textStyle = $style }); horizontalTextAlignment = 'right' }
@@ -180,7 +206,7 @@ function InputColumn($dir, $withYear) {
   }
   Slicer $dir $x $y $w 80 ($z++) 'DiscountScenario' 'Scenario' 'אחוז ההנחה' 'Dropdown' $null $true 'scenario'; $y += 90
   Slicer $dir $x $y $w 95 ($z++) 'Equity' 'Equity' 'הון עצמי' $null (EqFilter 'Equity' 'Equity' '400000D') $false 'equity' '400000D'; $y += 100
-  Slicer $dir $x $y $w 95 ($z++) 'MonthlyPayment' 'MonthlyPayment' 'החזר חודשי אפשרי' $null (EqFilter 'MonthlyPayment' 'MonthlyPayment' '6000D') $false 'monthly' '6000D'; $y += 100
+  Slicer $dir $x $y $w 95 ($z++) 'MonthlyPayment' 'MonthlyPayment' 'תקציב דיור חודשי (שכירות + משכנתא)' $null (EqFilter 'MonthlyPayment' 'MonthlyPayment' '6000D') $false 'monthly' '6000D'; $y += 100
   Slicer $dir $x $y $w 95 ($z++) 'Rent' 'Rent' 'שכירות חודשית' $null (EqFilter 'Rent' 'Rent' '4500D') $false 'rent' '4500D'; $y += 100
   Slicer $dir $x $y $w 80 ($z++) 'RentGrowth' 'Level' 'עלייה שנתית בשכירות' 'Dropdown' (InFilter 'RentGrowth' 'Level' "'בינונית (4%)'") $true 'rentgrowth'; $y += 90
   Slicer $dir $x $y $w 95 ($z++) 'WaitYears' 'WaitYears' 'שנות המתנה' $null (EqFilter 'WaitYears' 'WaitYears' '4D') $false 'wait' '4D'; $y += 100
@@ -195,7 +221,7 @@ Get-ChildItem $pagesDir -Directory | Remove-Item -Recurse -Force
 $p1 = NewPage 'page_cities' 'השוואת ערים'
 TextBox $p1 20 10 1580 80 1 @(
   @{ text = 'דירה בהנחה או יד שנייה? הפער בהון הנקי ביום המסירה, לפי עיר'; size = '20pt'; bold = $true },
-  @{ text = 'מחיר למשתכן, הגרלות 2016–2020. ירוק: עדיף לחכות לדירה בהנחה. כתום: עדיף לקנות יד שנייה. אפור: יד שנייה לא אפשרית בתקציב.'; size = '11pt' }
+  @{ text = 'מחיר למשתכן, בדיעבד: מה היה עדיף למי שזכה בשנה שנבחרה. ירוק: הדירה בהנחה. כתום: יד שנייה ביום ההגרלה. אפור: אין השוואה (מסלול שלא עובר את בדיקת המימון במודל, או חסרים נתונים).'; size = '11pt' }
 )
 GapChart $p1 'clusteredBarChart' 20 100 1000 960 2 'Projects' 'city' 'הפער בהון הנקי (₪): דירה בהנחה פחות יד שנייה' $true
 Table $p1 1040 100 560 760 3 'פירוט לפי עיר'
@@ -214,8 +240,9 @@ Card $p2 20 100 1580 110 4 'Verdict' 'המסקנה' 24
 Card $p2 20 220 520 140 5 'NW A' 'הון נקי ביום המסירה: דירה בהנחה (₪)'
 Card $p2 550 220 520 140 6 'NW B' 'הון נקי ביום המסירה: יד שנייה (₪)'
 Card $p2 1080 220 520 140 7 'Gap A minus B' 'הפער לטובת הדירה בהנחה (₪)'
-GapChart $p2 'clusteredColumnChart' 20 370 1000 600 8 'WaitAxis' 'Wait Years' 'הפער לפי שנות המתנה (₪)' $false
-MultiCard $p2 1040 370 560 600 9 @('P0', 'V0', 'VW', 'Paper Gain A', 'A Rent Paid', 'A Interest Paid', 'B Interest Paid', 'Tax A', 'Tax B', 'Discount Used') 'מאיפה בא הפער'
+GapChart $p2 'clusteredColumnChart' 20 370 500 600 8 'WaitAxis' 'Wait Years' 'הפער לפי שנות המתנה (₪)' $false
+GapWaterfall $p2 530 370 500 600 11 'מאיפה בא הפער (₪)'
+MultiCard $p2 1040 370 560 600 9 @('P0', 'V0', 'A Contractor Cost', 'VW', 'Paper Gain A', 'A Rent Paid', 'A Interest Paid', 'B Interest Paid', 'Tax A', 'Tax B', 'Discount Used') 'הנתונים'
 Card $p2 20 980 1580 90 10 'Data Note' 'מקור' 12
 InputColumn $p2 $false
 
@@ -273,21 +300,24 @@ InputColumn $p4 $false
 # ---------- page 3: caveats ----------
 $p3 = NewPage 'page_notes' 'שיטה והסתייגויות'
 TextBox $p3 40 20 1840 1040 1 @(
-  @{ text = 'שיטה'; size = '20pt'; bold = $true },
-  @{ text = 'המדד: ההון הנקי ביום מסירת הדירה בהנחה = שווי הדירה, פחות יתרת המשכנתא, פחות הוצאות שלא חוזרות (שכירות, ריבית, מס רכישה). אותו תקציב חודשי בשני המסלולים; מה שלא הוצא נחסך.' },
-  @{ text = 'דירה בהנחה: 27% ביום ההגרלה, 63% בתשלומים שווים לאורך שנות הבנייה, 10% במסירה, כל תשלום מוצמד למדד תשומות הבנייה. קודם הון עצמי, אחר כך משכנתא. בזמן ההמתנה משלמים שכירות.' },
-  @{ text = 'יד שנייה: קונים ביום ההגרלה בשווי השוק (מחיר הקנייה חלקי 1 פחות ההנחה). שני המסלולים עולים בערכם לפי קצב עליית המחירים בעיר, מעסקאות יד שנייה בבניינים בני 2 עד 15 שנה.' },
-  @{ text = 'משכנתא: ריבית ממוצעת לא צמודה של בנק ישראל בכל שנה, 30 שנה, שפיצר. מסלול שבו ההחזר החודשי גבוה מהתקציב, או שהמימון מעל 75%, מסומן כלא אפשרי.' },
+  @{ text = 'על המודל'; size = '20pt'; bold = $true },
+  @{ text = 'פרויקט ניתוח נתונים לתיק עבודות. המודל מפשט את המציאות בכוונה: הוא משווה שני מסלולים על נתוני עבר אמיתיים, ואינו מחשבון משכנתאות או בדיקת זכאות לאשראי.' },
+  @{ text = 'המדד: ההון הנקי ביום מסירת הדירה בהנחה = שווי הדירה, פחות יתרת המשכנתא, פחות הוצאות שלא חוזרות (שכירות, ריבית, מס רכישה). שני המסלולים מקבלים אותו תקציב דיור חודשי, ומה שלא הוצא נחסך.' },
+  @{ text = 'דירה בהנחה: 27% ביום ההגרלה, 63% בתשלומים שנתיים שווים לאורך הבנייה, 10% במסירה, כל תשלום מוצמד למדד תשומות הבנייה. קודם הון עצמי, אחר כך משכנתא. בזמן ההמתנה משלמים שכירות.' },
+  @{ text = 'יד שנייה: קונים ביום ההגרלה בשווי השוק (מחיר הקנייה חלקי 1 פחות ההנחה). שתי הדירות עולות לפי קצב עליית המחירים בעיר, מעסקאות יד שנייה בבניינים בני 2 עד 15 שנה.' },
+  @{ text = 'משכנתא: הריבית הממוצעת של בנק ישראל למשכנתאות לא צמודות בכל שנה, 30 שנה, שפיצר. בדיקת המימון: עד 75% מהשווי, והחזר חודשי עד התקציב. זה קירוב, לא אישור שמשפחה תקבל משכנתא.' },
+  @{ text = 'באותה עיר, שתי הדירות מתחילות מאותו שווי ועולות באותו קצב, ולכן השווי ביום המסירה מתבטל בפער. הפער נקבע מההנחה, המענק, מס הרכישה, השכירות והריבית. בעיר אחרת קצב העלייה נכנס להחלטה.' },
   @{ text = 'אחוז ההנחה'; size = '20pt'; bold = $true },
-  @{ text = 'זה הפרמטר שהכי משפיע על התוצאה. ברירת המחדל 29%: מכירות לזוכים מול מכירות בשוק החופשי באותם מגרשים ובאותה שנה (גוש וחלקה ממכרזי רמ"י), חציון של 18 השוואות, טווח סביר 26%–31% לפי בדיקת רגישות, פיזור בין פרויקטים 10%–56%.' },
-  @{ text = 'חלופות: שמרני 21% (ממוצע לפי מרכז המחקר של הכנסת, 2017). גבול עליון: מחיר הקנייה מול חציון היד השנייה בעיר (מנופח, כי הפרויקטים בשולי העיר ובמפרט בסיסי). ידני: כל ערך בין 10% ל-50%.' },
-  @{ text = 'הסתייגויות'; size = '20pt'; bold = $true },
-  @{ text = 'רטרואקטיבי ולא חיזוי. שנות ההמתנה הן קלט, כי אין מועדי מסירה בפועל. השכירות זהה בכל הערים (המשתמש קובע). ההון העצמי לא מניב תשואה. בלי עמלות. בלי גרייס במשכנתא.' },
-  @{ text = 'יד שנייה בעיר אחרת: המחיר ביום ההגרלה הוא שווי השוק של הדירה בהנחה, כפול היחס בין חציוני היד השנייה בשתי הערים, והוא עולה לפי קצב העלייה בעיר האחרת. מוצגות רק ערים ברדיוס שנבחר מעיר המגורים (קו אווירי בין מרכזי היישובים, קובץ היישובים של הלמ"ס). השכירות זהה, וההחלטה היא גם על מקום מגורים (עבודה, משפחה).' },
-  @{ text = 'רק ערים עם לפחות 30 עסקאות יד שנייה בכל שנה מההגרלה ועד 2024 (433 מתוך 725 פרויקטים). ערי פריפריה רבות בחוץ. קובץ העסקאות הממשלתי מכסה רק חלק מהעסקאות. נתונים עד 2024.' },
-  @{ text = 'מקורות: מאגר עסקאות הנדל"ן הממשלתי, אתר ההגרלות של משרד השיכון, אתר המכרזים של רמ"י, הלמ"ס (מדד תשומות הבנייה), בנק ישראל (ריבית), רשות המסים (מס רכישה).'; size = '10pt' }
+  @{ text = 'הפרמטר שהכי משפיע על התוצאה. ברירת המחדל, 29%, היא אומדן מחקרי: מכירות זולות מול יקרות באותם מגרשים ובאותה שנה (גוש וחלקה ממכרזי רמ"י), 18 השוואות. החלוקה לזוכים ולשוק נעשתה לפי המחיר עצמו, ולכן זה לא זיהוי ודאי של העסקאות. בספים אחרים האומדן זז, בעיקר כלפי מעלה.' },
+  @{ text = 'חלופות: 21% (ממוצע לפי מרכז המחקר של הכנסת), גבול עליון לפי חציון העיר (מנופח), או ערך ידני.' },
+  @{ text = 'הסתייגויות, ואיך הן משפיעות'; size = '20pt'; bold = $true },
+  @{ text = 'שנות ההמתנה הן קלט, כי אין מועדי מסירה בפועל. עיכוב בבנייה מוסיף שכירות ומקטין את היתרון של הדירה בהנחה.' },
+  @{ text = 'אין בדיקת נזילות בזמן הבנייה: כשהשכירות וההחזר עוברים את התקציב, החיסכון יורד מתחת לאפס בלי עלות מימון. בתקציב צפוף זה מחמיא לדירה בהנחה. גרייס, שלא נכלל, היה פועל בכיוון ההפוך.' },
+  @{ text = 'בלי תחזוקה, שדרוגים, ביטוחים, עמלות ותשואה על החיסכון. דירת מחיר למשתכן נמסרת במפרט בסיסי, כך שעלות השדרוגים מקטינה את היתרון שלה.' },
+  @{ text = 'רק ערים עם לפחות 30 עסקאות יד שנייה בכל שנה מההגרלה ועד 2024: 425 פרויקטים ב-29 ערים. ערי פריפריה רבות בחוץ, וקובץ העסקאות מכסה רק חלק מהעסקאות. פרויקטים מוזלים נבנים לא פעם בשולי העיר, וקצב העלייה שלהם עשוי להיות שונה מהממוצע העירוני.' },
+  @{ text = 'בדיעבד: התוצאות מראות מה היה עדיף בהגרלות שכבר היו. בהשוואה בין ערים, העיר המנצחת נבחרת לפי מחירי עבר, ולכן היתרון שלה לא בהכרח יחזור.' },
+  @{ text = 'מקורות: מאגר עסקאות הנדל"ן הממשלתי, אתר ההגרלות של משרד השיכון, אתר המכרזים של רמ"י, הלמ"ס (מדד תשומות הבנייה, קובץ היישובים), בנק ישראל (ריבית), רשות המסים (מס רכישה).'; size = '10pt' }
 )
-
 # ---------- pages.json ----------
 Save (Join-Path $pagesDir 'pages.json') ([ordered]@{
   '$schema' = 'https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.1.0/schema.json'

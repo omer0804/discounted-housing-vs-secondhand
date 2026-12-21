@@ -1,49 +1,49 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
-  "name": "txt0014",
-  "position": {
-    "x": 20,
-    "y": 10,
-    "z": 1,
-    "height": 70,
-    "width": 1180,
-    "tabOrder": 1
-  },
-  "visual": {
-    "visualType": "textbox",
-    "objects": {
-      "general": [
-        {
-          "properties": {
-            "paragraphs": [
-              {
-                "textRuns": [
-                  {
-                    "value": "‏כדאי לי לחכות לדירה בהנחה?‏",
-                    "textStyle": {
-                      "fontSize": "20pt",
-                      "fontWeight": "bold"
-                    }
-                  }
-                ],
-                "horizontalTextAlignment": "right"
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "‏בוחרים עיר ושנת הגרלה, ומזינים את הפרופיל בצד ימין.‏",
-                    "textStyle": {
-                      "fontSize": "11pt"
-                    }
-                  }
-                ],
-                "horizontalTextAlignment": "right"
-              }
-            ]
-          }
-        }
-      ]
-    },
-    "drillFilterOtherVisuals": true
-  }
+    "$schema":  "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+    "name":  "txt0014",
+    "position":  {
+                     "x":  20,
+                     "y":  10,
+                     "z":  1,
+                     "height":  70,
+                     "width":  1180,
+                     "tabOrder":  1
+                 },
+    "visual":  {
+                   "visualType":  "textbox",
+                   "objects":  {
+                                   "general":  [
+                                                   {
+                                                       "properties":  {
+                                                                          "paragraphs":  [
+                                                                                             {
+                                                                                                 "textRuns":  [
+                                                                                                                  {
+                                                                                                                      "value":  "‏כדאי לי לחכות לדירה בהנחה?‏",
+                                                                                                                      "textStyle":  {
+                                                                                                                                        "fontSize":  "20pt",
+                                                                                                                                        "fontWeight":  "bold"
+                                                                                                                                    }
+                                                                                                                  }
+                                                                                                              ],
+                                                                                                 "horizontalTextAlignment":  "right"
+                                                                                             },
+                                                                                             {
+                                                                                                 "textRuns":  [
+                                                                                                                  {
+                                                                                                                      "value":  "‏בוחרים עיר ושנת הגרלה, ומזינים את הפרופיל בצד ימין.‏",
+                                                                                                                      "textStyle":  {
+                                                                                                                                        "fontSize":  "11pt"
+                                                                                                                                    }
+                                                                                                                  }
+                                                                                                              ],
+                                                                                                 "horizontalTextAlignment":  "right"
+                                                                                             }
+                                                                                         ]
+                                                                      }
+                                                   }
+                                               ]
+                               },
+                   "drillFilterOtherVisuals":  true
+               }
 }
