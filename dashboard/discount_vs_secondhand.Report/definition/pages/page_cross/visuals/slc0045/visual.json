@@ -2,12 +2,12 @@
     "$schema":  "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
     "name":  "slc0045",
     "position":  {
-                     "x":  1620,
-                     "y":  200,
-                     "z":  102,
-                     "height":  95,
-                     "width":  285,
-                     "tabOrder":  102
+                     "x":  1410,
+                     "y":  10,
+                     "z":  3,
+                     "height":  80,
+                     "width":  190,
+                     "tabOrder":  3
                  },
     "visual":  {
                    "visualType":  "slicer",
@@ -20,14 +20,15 @@
                                                                                                          "Column":  {
                                                                                                                         "Expression":  {
                                                                                                                                            "SourceRef":  {
-                                                                                                                                                             "Entity":  "MonthlyPayment"
+                                                                                                                                                             "Entity":  "Projects"
                                                                                                                                                          }
                                                                                                                                        },
-                                                                                                                        "Property":  "MonthlyPayment"
+                                                                                                                        "Property":  "city"
                                                                                                                     }
                                                                                                      },
-                                                                                           "queryRef":  "MonthlyPayment.MonthlyPayment",
-                                                                                           "nativeQueryRef":  "MonthlyPayment",
+                                                                                           "queryRef":  "Projects.city",
+                                                                                           "nativeQueryRef":  "city",
+                                                                                           "displayName":  "עיר",
                                                                                            "active":  true
                                                                                        }
                                                                                    ]
@@ -38,16 +39,36 @@
                                    "data":  [
                                                 {
                                                     "properties":  {
-                                                                       "numericStart":  {
-                                                                                            "expr":  {
-                                                                                                         "Literal":  {
-                                                                                                                         "Value":  "6000D"
-                                                                                                                     }
-                                                                                                     }
-                                                                                        }
+                                                                       "mode":  {
+                                                                                    "expr":  {
+                                                                                                 "Literal":  {
+                                                                                                                 "Value":  "\u0027Dropdown\u0027"
+                                                                                                             }
+                                                                                             }
+                                                                                }
                                                                    }
                                                 }
                                             ],
+                                   "selection":  [
+                                                     {
+                                                         "properties":  {
+                                                                            "singleSelect":  {
+                                                                                                 "expr":  {
+                                                                                                              "Literal":  {
+                                                                                                                              "Value":  "true"
+                                                                                                                          }
+                                                                                                          }
+                                                                                             },
+                                                                            "strictSingleSelect":  {
+                                                                                                       "expr":  {
+                                                                                                                    "Literal":  {
+                                                                                                                                    "Value":  "false"
+                                                                                                                                }
+                                                                                                                }
+                                                                                                   }
+                                                                        }
+                                                     }
+                                                 ],
                                    "general":  [
                                                    {
                                                        "properties":  {
@@ -57,31 +78,36 @@
                                                                                                         "From":  [
                                                                                                                      {
                                                                                                                          "Name":  "s",
-                                                                                                                         "Entity":  "MonthlyPayment",
+                                                                                                                         "Entity":  "Projects",
                                                                                                                          "Type":  0
                                                                                                                      }
                                                                                                                  ],
                                                                                                         "Where":  [
                                                                                                                       {
                                                                                                                           "Condition":  {
-                                                                                                                                            "Comparison":  {
-                                                                                                                                                               "ComparisonKind":  0,
-                                                                                                                                                               "Left":  {
-                                                                                                                                                                            "Column":  {
-                                                                                                                                                                                           "Expression":  {
-                                                                                                                                                                                                              "SourceRef":  {
-                                                                                                                                                                                                                                "Source":  "s"
-                                                                                                                                                                                                                            }
-                                                                                                                                                                                                          },
-                                                                                                                                                                                           "Property":  "MonthlyPayment"
-                                                                                                                                                                                       }
-                                                                                                                                                                        },
-                                                                                                                                                               "Right":  {
-                                                                                                                                                                             "Literal":  {
-                                                                                                                                                                                             "Value":  "6000D"
-                                                                                                                                                                                         }
-                                                                                                                                                                         }
-                                                                                                                                                           }
+                                                                                                                                            "In":  {
+                                                                                                                                                       "Expressions":  [
+                                                                                                                                                                           {
+                                                                                                                                                                               "Column":  {
+                                                                                                                                                                                              "Expression":  {
+                                                                                                                                                                                                                 "SourceRef":  {
+                                                                                                                                                                                                                                   "Source":  "s"
+                                                                                                                                                                                                                               }
+                                                                                                                                                                                                             },
+                                                                                                                                                                                              "Property":  "city"
+                                                                                                                                                                                          }
+                                                                                                                                                                           }
+                                                                                                                                                                       ],
+                                                                                                                                                       "Values":  [
+                                                                                                                                                                      [
+                                                                                                                                                                          {
+                                                                                                                                                                              "Literal":  {
+                                                                                                                                                                                              "Value":  "\u0027אשקלון\u0027"
+                                                                                                                                                                                          }
+                                                                                                                                                                          }
+                                                                                                                                                                      ]
+                                                                                                                                                                  ]
+                                                                                                                                                   }
                                                                                                                                         }
                                                                                                                       }
                                                                                                                   ]
@@ -118,7 +144,7 @@
                                                                                        "text":  {
                                                                                                     "expr":  {
                                                                                                                  "Literal":  {
-                                                                                                                                 "Value":  "\u0027תקציב דיור חודשי (שכירות + משכנתא)\u0027"
+                                                                                                                                 "Value":  "\u0027העיר שבה זכיתי\u0027"
                                                                                                                              }
                                                                                                              }
                                                                                                 },
@@ -155,7 +181,7 @@
                                               },
                    "drillFilterOtherVisuals":  true,
                    "syncGroup":  {
-                                     "groupName":  "monthly",
+                                     "groupName":  "city",
                                      "fieldChanges":  true,
                                      "filterChanges":  true
                                  }

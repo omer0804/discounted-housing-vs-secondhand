@@ -18,13 +18,13 @@ The alternative is to give up the win and buy a second-hand apartment today, at 
 
 ![City comparison page](docs/images/01_cities.png)
 
-*City comparison page (the dashboard is in Hebrew). 2017 lotteries, 7 years of waiting, default profile. Each bar is a city: net worth on delivery day with the discounted apartment minus second-hand bought on lottery day. Green means waiting paid off (6 cities), orange means second-hand did (6 cities). Cities with no bar lack a comparison: one path fails the financing check, or there is not enough data. Inputs are on the right.*
+*City comparison page (the dashboard is in Hebrew). 2017 lotteries, 4 years of waiting, default profile. Each bar is a city: net worth on delivery day with the discounted apartment minus second-hand bought on lottery day. Green means waiting paid off, orange means second-hand did. At 4 years waiting paid off in all 13 comparable cities, by 63K NIS (Afula) to 267K NIS (Modi'in). Cities with no bar lack a comparison: one path fails the financing check, or there is not enough data. Inputs are on the right.*
 
 ## Key findings
 
 *Default profile: 400K NIS equity, a 6,000 NIS monthly housing budget, rent of 4,500 NIS growing 4% a year, a 100 sqm apartment, a 29% discount.*
 
-1. **Waiting time decides, and rent is its price.** With 4 years of waiting, the discounted apartment comes out ahead in all 39 city-year groups where both paths pass the financing check. After 7 years it wins in only 7 of 14. At 6,500 NIS rent, it stops winning anywhere after 6 years.
+1. **Waiting time decides, and rent is its price.** With 4 years of waiting, the discounted apartment comes out ahead in all 39 city-year groups where both paths pass the financing check, and after 6 years still in 23 of 25. Higher rent changes this fast: at 6,500 NIS rent it wins in only 12 of 34 groups after 5 years, and in none after 6.
 2. **"Which city" can matter more than "whether to wait".** A Rishon LeZion winner (2017, 5 years, high rent) still beats second-hand in Rishon by about 81K NIS. But second-hand in Herzliya, 23 km away, would have left about 289K NIS more.
 3. **The "paper gain" is misleading.** An Ashkelon 2017 winner sees a gain of about 400K NIS on paper (value on delivery minus what was paid). The real advantage over buying second-hand is about 209K NIS.
 4. **With low equity, second-hand doesn't pass the 75% financing limit.** For those buyers, the discounted apartment is the path that passes the model's check, since its price is paid in installments during construction.
@@ -37,7 +37,7 @@ The alternative is to give up the win and buy a second-hand apartment today, at 
 
 ![One city page, Ashkelon](docs/images/02_city_waterfall.png)
 
-*Net worth on delivery day: 842,601 NIS with the discounted apartment against 633,641 NIS with second-hand, a gap of 208,960 NIS. The waterfall (middle) splits the gap: +330K from the discount, +40K from the periphery grant, −229K of rent paid while waiting, +68K of interest saved. "Value on delivery" is 0, because in the same city both apartments grow at the same rate. On the left, the gap by years of waiting: it shrinks every year but stays positive up to 7.*
+*Net worth on delivery day: 842,601 NIS with the discounted apartment against 633,641 NIS with second-hand, a gap of 208,960 NIS. The waterfall (middle) splits the gap: +330K from the discount, +40K from the periphery grant, −229K of rent paid while waiting, +68K of interest saved. "Value on delivery" is 0, because in the same city both apartments grow at the same rate. On the left, the gap by years of waiting: it shrinks every year, from 347K NIS after 1 year to 209K NIS after 4, but stays positive.*
 
 **When waiting stops paying: Afula, 2017, 6 years of waiting (default profile)**
 
@@ -70,7 +70,7 @@ The alternative is to give up the win and buy a second-hand apartment today, at 
 - **Mortgage:** the Bank of Israel average unindexed rate for each year, over 30 years. The financing check is a 75% limit and a monthly payment within the budget.
 - **Same budget for both paths:** whatever is not spent on housing is saved.
 
-**The discount.** The Knesset Research Center cites 21% on average. I matched 1,848 deals on the program's own parcels, using Israel Land Authority tender data, and compared winners' prices with free-market sales in the same buildings and year: about 29%. Because the split into winners and market buyers uses price itself, and there are only 18 comparisons, this is a research estimate. Other thresholds move it, mostly upward. The dashboard also offers 21% and a manual value. The check is reproducible: [analysis/true_discount_check.ps1](analysis/true_discount_check.ps1).
+**The discount.** The Knesset Research Center cites 21% on average. I matched 1,848 deals on the program's own parcels, using Israel Land Authority tender data, and compared winners' prices with free-market sales in the same buildings and year: about 29%. Because the split into winners and market buyers uses price itself, and there are only 18 comparisons, this is a research estimate. Other thresholds move it, mostly upward. The dashboard also offers 21% and a custom discount from 10% to 50%. The check is reproducible: [analysis/true_discount_check.ps1](analysis/true_discount_check.ps1).
 
 ## Limitations, and which way they push
 

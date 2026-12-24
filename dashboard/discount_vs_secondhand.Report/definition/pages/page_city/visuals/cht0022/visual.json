@@ -48,7 +48,7 @@
                                                                                                 },
                                                                                       "queryRef":  "Projects.Gap Part (K)",
                                                                                       "nativeQueryRef":  "Gap Part (K)",
-                                                                                      "displayName":  "רכיב בפער (₪)"
+                                                                                      "displayName":  "רכיב בפער (אלפי ₪)"
                                                                                   }
                                                                               ]
                                                           }
@@ -142,7 +142,14 @@
                                                                                                                                    "Value":  "1D"
                                                                                                                                }
                                                                                                                }
-                                                                                                  }
+                                                                                                  },
+                                                                            "totalsEnabled":  {
+                                                                                                  "expr":  {
+                                                                                                               "Literal":  {
+                                                                                                                               "Value":  "false"
+                                                                                                                           }
+                                                                                                           }
+                                                                                              }
                                                                         }
                                                      }
                                                  ],
@@ -200,7 +207,7 @@
                                                                                        "text":  {
                                                                                                     "expr":  {
                                                                                                                  "Literal":  {
-                                                                                                                                 "Value":  "\u0027מאיפה בא הפער (₪)\u0027"
+                                                                                                                                 "Value":  "\u0027מאיפה בא הפער (אלפי ₪): הרכיבים מסתכמים לפער\u0027"
                                                                                                                              }
                                                                                                              }
                                                                                                 },

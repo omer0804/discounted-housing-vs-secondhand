@@ -47,7 +47,7 @@
                                                                                                 },
                                                                                       "queryRef":  "Projects.Gap (K)",
                                                                                       "nativeQueryRef":  "Gap (K)",
-                                                                                      "displayName":  "הפער (₪)"
+                                                                                      "displayName":  "הפער (אלפי ₪)"
                                                                                   }
                                                                               ]
                                                           }
@@ -152,7 +152,14 @@
                                                                                                                                   "Value":  "false"
                                                                                                                               }
                                                                                                               }
-                                                                                                 }
+                                                                                                 },
+                                                                               "axisType":  {
+                                                                                                "expr":  {
+                                                                                                             "Literal":  {
+                                                                                                                             "Value":  "\u0027Categorical\u0027"
+                                                                                                                         }
+                                                                                                         }
+                                                                                            }
                                                                            }
                                                         }
                                                     ],
@@ -191,7 +198,7 @@
                                                                                        "text":  {
                                                                                                     "expr":  {
                                                                                                                  "Literal":  {
-                                                                                                                                 "Value":  "\u0027הפער לפי שנות המתנה (₪)\u0027"
+                                                                                                                                 "Value":  "\u0027הפער לפי שנות המתנה (אלפי ₪)\u0027"
                                                                                                                              }
                                                                                                              }
                                                                                                 },

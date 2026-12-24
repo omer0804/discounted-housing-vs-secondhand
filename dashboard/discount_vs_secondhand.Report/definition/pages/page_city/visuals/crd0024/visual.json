@@ -2,12 +2,12 @@
     "$schema":  "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
     "name":  "crd0024",
     "position":  {
-                     "x":  20,
-                     "y":  980,
-                     "z":  10,
-                     "height":  90,
-                     "width":  1580,
-                     "tabOrder":  10
+                     "x":  1040,
+                     "y":  370,
+                     "z":  41,
+                     "height":  92,
+                     "width":  275,
+                     "tabOrder":  41
                  },
     "visual":  {
                    "visualType":  "card",
@@ -23,11 +23,12 @@
                                                                                                                                                               "Entity":  "Projects"
                                                                                                                                                           }
                                                                                                                                         },
-                                                                                                                         "Property":  "Data Note"
+                                                                                                                         "Property":  "V0"
                                                                                                                      }
                                                                                                      },
-                                                                                           "queryRef":  "Projects.Data Note",
-                                                                                           "nativeQueryRef":  "Data Note"
+                                                                                           "queryRef":  "Projects.V0",
+                                                                                           "nativeQueryRef":  "V0",
+                                                                                           "displayName":  "שווי שוק ביום ההגרלה"
                                                                                        }
                                                                                    ]
                                                                }
@@ -40,7 +41,7 @@
                                                                          "fontSize":  {
                                                                                           "expr":  {
                                                                                                        "Literal":  {
-                                                                                                                       "Value":  "12D"
+                                                                                                                       "Value":  "18D"
                                                                                                                    }
                                                                                                    }
                                                                                       },
@@ -82,7 +83,7 @@
                                                                                        "text":  {
                                                                                                     "expr":  {
                                                                                                                  "Literal":  {
-                                                                                                                                 "Value":  "\u0027מקור\u0027"
+                                                                                                                                 "Value":  "\u0027שווי שוק ביום ההגרלה\u0027"
                                                                                                                              }
                                                                                                              }
                                                                                                 },

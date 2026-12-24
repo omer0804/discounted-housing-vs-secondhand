@@ -15,5 +15,5 @@ table GapParts
 
 	partition GapParts = calculated
 		mode: import
-		source = DATATABLE ( "Part", STRING, "PartOrder", INTEGER, { { "מחיר הקנייה", 1 }, { "מענק", 2 }, { "מס רכישה", 3 }, { "שכירות", 4 }, { "ריבית", 5 }, { "שווי במסירה", 6 } } )
+		source = DATATABLE ( "Part", STRING, "PartOrder", INTEGER, { { "הנחה", 1 }, { "מענק", 2 }, { "מס רכישה", 3 }, { "שכירות", 4 }, { "ריבית", 5 }, { "שווי במסירה", 6 } } )
 
