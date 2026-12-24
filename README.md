@@ -12,7 +12,7 @@ Israel's *Mechir LaMishtaken* ("price for the resident") program sells new apart
 
 The alternative is to give up the win and buy a second-hand apartment today, at full market price.
 
-**Which one leaves the buyer better off, and for how many years of waiting does the discount still pay?** I compare both paths by **net worth on the delivery day**: the apartment's value, minus the remaining mortgage, minus money that is gone for good (rent, interest, purchase tax).
+**Which one leaves the buyer better off, and for how many years of waiting does the discount still pay?** I compare both paths by **net worth on the delivery day**: the apartment's value, minus the remaining mortgage, plus the cash left over (equity not spent on the purchase, and savings from the monthly housing budget). Both paths start with the same equity and the same budget, so the gap between them comes down to the apartment's value and the money that is gone for good: rent, interest and purchase tax. Repaying mortgage principal is not a cost, because it reduces the debt by the same amount.
 
 **Scope:** 425 real lottery projects in 29 cities, mostly from 2016–2020 lotteries. Price growth is measured from 62,533 second-hand deals up to 2024. This is a retrospective analysis of what would have paid off, not a forecast.
 
@@ -64,8 +64,8 @@ The alternative is to give up the win and buy a second-hand apartment today, at 
 
 ## Method in brief
 
-- **Price paid:** the lottery-site price per sqm, plus 17% VAT, indexed to the construction input index, minus the periphery grant.
-- **Market value:** price paid / (1 − discount). Both apartments then grow at the city's median second-hand price growth (buildings 2–15 years old).
+- **Contract price:** the lottery-site price per sqm, plus 17% VAT, indexed to the construction input index up to the lottery date.
+- **Market value:** contract price / (1 − discount). The periphery grant (40K or 60K NIS in some towns) is not part of this calculation. It reduces the winner's first payment, so it enters net worth directly. Both apartments then grow at the city's median second-hand price growth (buildings 2–15 years old).
 - **Construction payments:** 27% at signing, 63% in equal yearly payments, 10% on delivery. They come from equity first, then from the mortgage.
 - **Mortgage:** the Bank of Israel average unindexed rate for each year, over 30 years. The financing check is a 75% limit and a monthly payment within the budget.
 - **Same budget for both paths:** whatever is not spent on housing is saved.
@@ -107,4 +107,4 @@ docs          model spec, discount check, profiles, scenarios, review notes
 tests         baseline results for regression checks
 ```
 
-**Sources:** the government real-estate deals database (odata.org.il), the Ministry of Housing lottery site, Israel Land Authority tenders, the Central Bureau of Statistics, Bank of Israel and the Israel Tax Authority.
+**Sources:** [real-estate deals database](https://www.odata.org.il/dataset/nadlan) (Tax Authority deal reports, on odata.org.il), [Ministry of Housing lottery site](https://www.dira.moch.gov.il/), [Israel Land Authority tenders](https://apps.land.gov.il/MichrazimSite/), [Central Bureau of Statistics](https://www.cbs.gov.il/) (construction input index, localities file), [Bank of Israel](https://www.boi.org.il/) (mortgage rates) and the [Israel Tax Authority](https://www.gov.il/he/departments/israel_tax_authority/govil-landing-page) (purchase tax). The raw deals files (~200 MB) are not included in the repository.

@@ -31,3 +31,11 @@ The CSV headers must match the table columns. The clean deals file has `Year`; r
 ```
 
 Check after loading: 62,533 deals, 1,399 projects, 154 index months (one row per year and month).
+
+## Opening the dashboard
+
+1. Open `dashboard/discount_vs_secondhand.pbip` in Power BI Desktop.
+2. In Transform data → Edit parameters, set `ProjectFolder` to the folder where you cloned the repository. The city coordinates table reads `data/raw/city_coordinates_2026-12-15.csv` from there.
+3. Point the PostgreSQL source to your server (database `real_estate`) and refresh.
+
+To check the results after a change, see `tests/README.md`.
