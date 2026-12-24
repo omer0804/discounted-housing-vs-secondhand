@@ -9,7 +9,7 @@ model Model
 
 annotation __PBI_TimeIntelligenceEnabled = 1
 
-annotation PBI_QueryOrder = ["RentGrowth","Projects","PriceGrowth","Rates","TaxBrackets","ConstructionIndex","CityCoords","ProjectFolder"]
+annotation PBI_QueryOrder = ["RentGrowth","Projects","PriceGrowth","Rates","TaxBrackets","ConstructionIndex","CityCoords"]
 
 annotation PBI_ProTooling = ["MCP-PBIModeling","DevMode"]
 
