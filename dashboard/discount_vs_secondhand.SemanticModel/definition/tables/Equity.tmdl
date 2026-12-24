@@ -2,11 +2,11 @@ table Equity
 	lineageTag: 0da00e46-c9f8-4b3e-b7b2-c41f788334c1
 
 	measure 'Equity Value' = SELECTEDVALUE('Equity'[Equity], 400000)
-		formatString: 0
+		formatString: #,0
 		lineageTag: 3a8502c3-704f-4254-8f3c-fe1727e1b4a2
 
 	column Equity
-		formatString: 0
+		formatString: #,0
 		lineageTag: b163a718-ca44-4d9f-862c-74ba2e9e317c
 		summarizeBy: none
 		sourceColumn: [Value]

@@ -2,12 +2,12 @@
     "$schema":  "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
     "name":  "slc0049",
     "position":  {
-                     "x":  1620,
-                     "y":  590,
-                     "z":  106,
-                     "height":  95,
-                     "width":  285,
-                     "tabOrder":  106
+                     "x":  1060,
+                     "y":  210,
+                     "z":  9,
+                     "height":  80,
+                     "width":  260,
+                     "tabOrder":  9
                  },
     "visual":  {
                    "visualType":  "slicer",
@@ -20,14 +20,14 @@
                                                                                                          "Column":  {
                                                                                                                         "Expression":  {
                                                                                                                                            "SourceRef":  {
-                                                                                                                                                             "Entity":  "Discount"
+                                                                                                                                                             "Entity":  "HomeCity"
                                                                                                                                                          }
                                                                                                                                        },
-                                                                                                                        "Property":  "Discount"
+                                                                                                                        "Property":  "Home City"
                                                                                                                     }
                                                                                                      },
-                                                                                           "queryRef":  "Discount.Discount",
-                                                                                           "nativeQueryRef":  "Discount",
+                                                                                           "queryRef":  "HomeCity.Home City",
+                                                                                           "nativeQueryRef":  "Home City",
                                                                                            "active":  true
                                                                                        }
                                                                                    ]
@@ -38,58 +38,36 @@
                                    "data":  [
                                                 {
                                                     "properties":  {
-                                                                       "numericStart":  {
-                                                                                            "expr":  {
-                                                                                                         "Literal":  {
-                                                                                                                         "Value":  "0.29D"
-                                                                                                                     }
-                                                                                                     }
-                                                                                        }
+                                                                       "mode":  {
+                                                                                    "expr":  {
+                                                                                                 "Literal":  {
+                                                                                                                 "Value":  "\u0027Dropdown\u0027"
+                                                                                                             }
+                                                                                             }
+                                                                                }
                                                                    }
                                                 }
                                             ],
-                                   "general":  [
-                                                   {
-                                                       "properties":  {
-                                                                          "filter":  {
-                                                                                         "filter":  {
-                                                                                                        "Version":  2,
-                                                                                                        "From":  [
-                                                                                                                     {
-                                                                                                                         "Name":  "s",
-                                                                                                                         "Entity":  "Discount",
-                                                                                                                         "Type":  0
-                                                                                                                     }
-                                                                                                                 ],
-                                                                                                        "Where":  [
-                                                                                                                      {
-                                                                                                                          "Condition":  {
-                                                                                                                                            "Comparison":  {
-                                                                                                                                                               "ComparisonKind":  0,
-                                                                                                                                                               "Left":  {
-                                                                                                                                                                            "Column":  {
-                                                                                                                                                                                           "Expression":  {
-                                                                                                                                                                                                              "SourceRef":  {
-                                                                                                                                                                                                                                "Source":  "s"
-                                                                                                                                                                                                                            }
-                                                                                                                                                                                                          },
-                                                                                                                                                                                           "Property":  "Discount"
-                                                                                                                                                                                       }
-                                                                                                                                                                        },
-                                                                                                                                                               "Right":  {
-                                                                                                                                                                             "Literal":  {
-                                                                                                                                                                                             "Value":  "0.29D"
-                                                                                                                                                                                         }
-                                                                                                                                                                         }
-                                                                                                                                                           }
-                                                                                                                                        }
-                                                                                                                      }
-                                                                                                                  ]
-                                                                                                    }
-                                                                                     }
-                                                                      }
-                                                   }
-                                               ],
+                                   "selection":  [
+                                                     {
+                                                         "properties":  {
+                                                                            "singleSelect":  {
+                                                                                                 "expr":  {
+                                                                                                              "Literal":  {
+                                                                                                                              "Value":  "true"
+                                                                                                                          }
+                                                                                                          }
+                                                                                             },
+                                                                            "strictSingleSelect":  {
+                                                                                                       "expr":  {
+                                                                                                                    "Literal":  {
+                                                                                                                                    "Value":  "false"
+                                                                                                                                }
+                                                                                                                }
+                                                                                                   }
+                                                                        }
+                                                     }
+                                                 ],
                                    "header":  [
                                                   {
                                                       "properties":  {
@@ -118,7 +96,7 @@
                                                                                        "text":  {
                                                                                                     "expr":  {
                                                                                                                  "Literal":  {
-                                                                                                                                 "Value":  "\u0027הנחה ידנית (בתרחיש ידני)\u0027"
+                                                                                                                                 "Value":  "\u0027עיר מגורים (ריק = עיר הזכייה)\u0027"
                                                                                                                              }
                                                                                                              }
                                                                                                 },
@@ -153,11 +131,6 @@
                                                                    }
                                                                ]
                                               },
-                   "drillFilterOtherVisuals":  true,
-                   "syncGroup":  {
-                                     "groupName":  "discount",
-                                     "fieldChanges":  true,
-                                     "filterChanges":  true
-                                 }
+                   "drillFilterOtherVisuals":  true
                }
 }

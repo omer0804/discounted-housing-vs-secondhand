@@ -2,11 +2,11 @@ table MonthlyPayment
 	lineageTag: 37a7f042-2257-457f-90bf-81844cb15d96
 
 	measure 'MonthlyPayment Value' = SELECTEDVALUE('MonthlyPayment'[MonthlyPayment], 6000)
-		formatString: 0
+		formatString: #,0
 		lineageTag: 72a5f223-5b16-4ad3-bb8b-3a003506b93c
 
 	column MonthlyPayment
-		formatString: 0
+		formatString: #,0
 		lineageTag: 06b534f6-9af2-42d3-abfe-fa3c261439cd
 		summarizeBy: none
 		sourceColumn: [Value]

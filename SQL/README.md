@@ -35,7 +35,8 @@ Check after loading: 62,533 deals, 1,399 projects, 154 index months (one row per
 ## Opening the dashboard
 
 1. Open `dashboard/discount_vs_secondhand.pbip` in Power BI Desktop.
-2. In Transform data → Edit parameters, set `ProjectFolder` to the folder where you cloned the repository. The city coordinates table reads `data/raw/city_coordinates_2026-12-15.csv` from there.
-3. Point the PostgreSQL source to your server (database `real_estate`) and refresh.
+2. Point the PostgreSQL source to your server (database `real_estate`) and refresh.
+
+The city coordinates are embedded in the model's query (a copy of `data/raw/city_coordinates_2026-12-15.csv`), so no local folder needs to be set.
 
 To check the results after a change, see `tests/README.md`.

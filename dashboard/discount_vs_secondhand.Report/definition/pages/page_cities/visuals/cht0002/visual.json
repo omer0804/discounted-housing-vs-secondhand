@@ -48,7 +48,7 @@
                                                                                                 },
                                                                                       "queryRef":  "Projects.Gap (K)",
                                                                                       "nativeQueryRef":  "Gap (K)",
-                                                                                      "displayName":  "הפער (₪)"
+                                                                                      "displayName":  "הפער (אלפי ₪)"
                                                                                   }
                                                                               ]
                                                           }
@@ -153,7 +153,14 @@
                                                                                                                                   "Value":  "false"
                                                                                                                               }
                                                                                                               }
-                                                                                                 }
+                                                                                                 },
+                                                                               "axisType":  {
+                                                                                                "expr":  {
+                                                                                                             "Literal":  {
+                                                                                                                             "Value":  "\u0027Categorical\u0027"
+                                                                                                                         }
+                                                                                                         }
+                                                                                            }
                                                                            }
                                                         }
                                                     ],
@@ -192,7 +199,7 @@
                                                                                        "text":  {
                                                                                                     "expr":  {
                                                                                                                  "Literal":  {
-                                                                                                                                 "Value":  "\u0027הפער בהון הנקי (₪): דירה בהנחה פחות יד שנייה\u0027"
+                                                                                                                                 "Value":  "\u0027הפער בהון הנקי (אלפי ₪): דירה בהנחה פחות יד שנייה\u0027"
                                                                                                                              }
                                                                                                              }
                                                                                                 },

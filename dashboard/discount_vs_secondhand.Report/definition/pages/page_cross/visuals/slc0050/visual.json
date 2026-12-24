@@ -2,12 +2,12 @@
     "$schema":  "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
     "name":  "slc0050",
     "position":  {
-                     "x":  1620,
-                     "y":  690,
-                     "z":  107,
+                     "x":  1330,
+                     "y":  210,
+                     "z":  10,
                      "height":  95,
-                     "width":  285,
-                     "tabOrder":  107
+                     "width":  270,
+                     "tabOrder":  10
                  },
     "visual":  {
                    "visualType":  "slicer",
@@ -20,14 +20,14 @@
                                                                                                          "Column":  {
                                                                                                                         "Expression":  {
                                                                                                                                            "SourceRef":  {
-                                                                                                                                                             "Entity":  "AptSize"
+                                                                                                                                                             "Entity":  "Radius"
                                                                                                                                                          }
                                                                                                                                        },
-                                                                                                                        "Property":  "AptSize"
+                                                                                                                        "Property":  "Value"
                                                                                                                     }
                                                                                                      },
-                                                                                           "queryRef":  "AptSize.AptSize",
-                                                                                           "nativeQueryRef":  "AptSize",
+                                                                                           "queryRef":  "Radius.Value",
+                                                                                           "nativeQueryRef":  "Value",
                                                                                            "active":  true
                                                                                        }
                                                                                    ]
@@ -41,7 +41,7 @@
                                                                        "numericStart":  {
                                                                                             "expr":  {
                                                                                                          "Literal":  {
-                                                                                                                         "Value":  "100D"
+                                                                                                                         "Value":  "75D"
                                                                                                                      }
                                                                                                      }
                                                                                         }
@@ -57,7 +57,7 @@
                                                                                                         "From":  [
                                                                                                                      {
                                                                                                                          "Name":  "s",
-                                                                                                                         "Entity":  "AptSize",
+                                                                                                                         "Entity":  "Radius",
                                                                                                                          "Type":  0
                                                                                                                      }
                                                                                                                  ],
@@ -73,12 +73,12 @@
                                                                                                                                                                                                                                 "Source":  "s"
                                                                                                                                                                                                                             }
                                                                                                                                                                                                           },
-                                                                                                                                                                                           "Property":  "AptSize"
+                                                                                                                                                                                           "Property":  "Value"
                                                                                                                                                                                        }
                                                                                                                                                                         },
                                                                                                                                                                "Right":  {
                                                                                                                                                                              "Literal":  {
-                                                                                                                                                                                             "Value":  "100D"
+                                                                                                                                                                                             "Value":  "75D"
                                                                                                                                                                                          }
                                                                                                                                                                          }
                                                                                                                                                            }
@@ -118,7 +118,7 @@
                                                                                        "text":  {
                                                                                                     "expr":  {
                                                                                                                  "Literal":  {
-                                                                                                                                 "Value":  "\u0027גודל דירה (מ\"ר)\u0027"
+                                                                                                                                 "Value":  "\u0027רדיוס (ק\"מ)\u0027"
                                                                                                                              }
                                                                                                              }
                                                                                                 },
@@ -153,11 +153,6 @@
                                                                    }
                                                                ]
                                               },
-                   "drillFilterOtherVisuals":  true,
-                   "syncGroup":  {
-                                     "groupName":  "aptsize",
-                                     "fieldChanges":  true,
-                                     "filterChanges":  true
-                                 }
+                   "drillFilterOtherVisuals":  true
                }
 }

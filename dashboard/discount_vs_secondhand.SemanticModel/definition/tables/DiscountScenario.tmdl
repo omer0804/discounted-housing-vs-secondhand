@@ -15,5 +15,5 @@ table DiscountScenario
 
 	partition DiscountScenario = calculated
 		mode: import
-		source = DATATABLE ( "Scenario", STRING, "ScenarioOrder", INTEGER, { { "מכירות באותם מגרשים: 29% (ברירת מחדל)", 1 }, { "שמרני: 21% (מרכז המחקר של הכנסת)", 2 }, { "גבול עליון: מול חציון יד שנייה בעיר", 3 }, { "ידני: לפי הסלייסר", 4 } } )
+		source = DATATABLE ( "Scenario", STRING, "ScenarioOrder", INTEGER, { { "29%: מכירות באותם מגרשים", 1 }, { "21%: מרכז המחקר של הכנסת", 2 }, { "גבול עליון: חציון העיר", 3 }, { "הנחה מותאמת (מחוון)", 4 } } )
 
