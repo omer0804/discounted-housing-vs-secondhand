@@ -12,7 +12,12 @@ The retrospective analysis covers 425 projects in 29 cities and 62,533 cleaned s
 
 ## 1. Making the comparison fair
 
-I defined two households with identical starting equity and monthly housing budgets, evaluated at the same date: delivery of the discounted apartment.
+I compared two alternatives for the same household, with identical starting equity and monthly housing budgets:
+
+1. Buy the discounted apartment after winning the lottery, while renting during construction.
+2. Give up the lottery win and buy a second-hand apartment immediately. To approximate the condition of a new apartment, I restricted the reference transactions to relatively recent buildings, aged 2–15 years at the time of sale.
+
+Both paths are evaluated on the same date: the modeled delivery of the discounted apartment.
 
 ```
 Net worth = apartment value − remaining mortgage + remaining cash
@@ -24,7 +29,7 @@ Mortgage principal repayment reduces debt, so it is not a lost cost in the way t
 
 I began by exploring the public real-estate transaction dataset, containing roughly 1.07 million records. Several quality issues stood out:
 
-- About 196,000 records had a construction year of 1970, with far fewer in adjacent years. Older construction years were rounded to decades.
+- About 196,000 records had a construction year of 1970, with far fewer in adjacent years. This pattern suggested that some construction years had been recorded approximately.
 - The rooms field was empty. The misleadingly named `dealnature` field actually represented floor area, so I used price per square meter.
 - 11.6% of rows were duplicates, and there were extreme reported prices in the billions of shekels.
 
@@ -48,23 +53,25 @@ However, the same price thresholds were used to classify presumed lottery buyers
 
 ## 4. What the results revealed
 
-For an Ashkelon 2017 lottery with a four-year wait, the paper gain is about ₪401,000. Yet the actual modeled advantage over buying second-hand on lottery day is only about ₪209,000.
+The paper gain from a discounted apartment does not necessarily reflect its advantage over buying second-hand.
 
-![Power BI waterfall showing the net-worth gap in Ashkelon](docs/images/02_city_waterfall.png)
+To illustrate, I compared two scenarios for the 2017 Ashkelon lotteries. Both use ₪400,000 in starting equity, a ₪9,000 monthly housing budget, a 100 m² apartment, an estimated 29% discount and 2% annual rent growth. The only input that changes between the scenarios is starting rent.
 
-*Modeled net worth of ₪842,601 vs. ₪633,641. The waterfall separates the discount, grant, rent, interest and tax.*
+**Scenario 1: ₪4,500 starting monthly rent**
 
-Waiting increasingly erodes the advantage across comparable city-year groups:
+![Ashkelon, 2017 lotteries: ₪4,500 rent](docs/images/ashkelon_rent_4500.webp)
 
-| Years of waiting | Discounted path ahead, rent ₪4,500 | Rent ₪6,500 |
-| ---: | ---: | ---: |
-| 4 | 39/39 | 37/39 |
-| 5 | 33/34 | 12/34 |
-| 6 | 23/25 | 0/25 |
+After four years of waiting, the paper gain is about ₪401,000. Compared with buying second-hand on the lottery date, however, the modeled net-worth advantage is about ₪216,000 (₪993,343 versus ₪777,641). The waterfall chart shows what contributes to the difference.
 
-*Starting equity ₪400,000, monthly housing budget ₪6,000, rent growth 4% per year, 100 m² and estimated discount 29%. Each cell includes only city-year groups where both paths pass the model's financing check; available groups change with the delivery date. The ₪6,500 rent scenario exceeds the housing budget: the model does not finance negative savings, so this is sensitivity analysis rather than a household affordability test.*
+**Scenario 2: ₪6,500 starting monthly rent**
 
-[City comparison](docs/images/01_cities.png) · [Afula: the advantage reverses at six years](docs/images/03_flip.png)
+![Ashkelon, 2017 lotteries: ₪6,500 rent](docs/images/ashkelon_rent_6500.webp)
+
+The paper gain remains unchanged, but the net-worth advantage falls to about ₪117,000. A ₪2,000 increase in starting monthly rent reduces the advantage by about ₪99,000 after four years.
+
+The chart on the left also illustrates the effect of waiting time. After six years, at ₪4,500 starting rent, the discounted apartment still leads by about ₪114,000. At ₪6,500, the comparison reverses: buying second-hand would have left about ₪38,000 more in net worth.
+
+[Additional city comparison](docs/images/01_cities.png)
 
 ## 5. Why compare only within the same city?
 
@@ -82,7 +89,7 @@ For a 2017 Rishon LeZion lottery and a five-year wait, waiting wins by about ₪
 
 I designed an interactive **Power BI** dashboard to let users vary equity, rent, budget, discount and waiting time and see what drives the result. Regression checks against 373 saved city-year-wait combinations confirmed that later corrections preserved the model outputs. Sensitivity scenarios and individual profiles were also examined. These checks establish computational consistency, not the validity of the assumptions.
 
-I kept the model focused on the historical comparison rather than mortgage eligibility. Financing is simplified; construction-period liquidity, upgrade costs, maintenance and returns on savings are not fully modeled. Delivery timing is a scenario input, the two same-city apartments are assumed to have the same market value, and cross-city comparisons use hindsight.
+I kept the model focused on the historical comparison rather than mortgage eligibility. Financing is simplified. The model accounts for both rent and mortgage payments but does not require their sum to stay within the housing budget each year. In both four-year Ashkelon scenarios shown above, the modeled annual housing expenses stay within budget. With a six-year wait and ₪6,500 starting rent, housing expenses in the final year exceed the monthly budget by about ₪600 even though accumulated savings from earlier years remain positive. Upgrade costs, maintenance and returns on savings are not fully modeled. Delivery timing is a scenario input, the two same-city apartments are assumed to have the same market value, and cross-city comparisons use hindsight.
 
 **My contribution:** I defined the question and metric, performed the Power Query cleaning, wrote the vast majority of the SQL queries, and made the analytical and dashboard design decisions. AI agents assisted with public data collection, Claude Code helped implement DAX and the report, and ChatGPT and Codex helped review and check the analysis.
 
