@@ -1,0 +1,79 @@
+table PriceGrowth
+	lineageTag: ac8d9acd-3fb4-432a-b42d-b1f78e631f85
+
+	column city_name
+		dataType: string
+		lineageTag: 38e6c462-4ffa-42da-9eb2-64d99d39b47d
+		summarizeBy: none
+		sourceColumn: city_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: 37ec3a2f-e964-4dac-9344-79ff56dac159
+		summarizeBy: none
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	column deals
+		dataType: int64
+		formatString: 0
+		lineageTag: 9f35703c-e993-4d37-aabc-268a127e1fd1
+		summarizeBy: sum
+		sourceColumn: deals
+
+		annotation SummarizationSetBy = Automatic
+
+	column hetzion_price_sqm
+		dataType: double
+		lineageTag: f3442ef0-6e19-46e6-913a-54f9f3ac03cd
+		summarizeBy: sum
+		sourceColumn: hetzion_price_sqm
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column prev_year_hetzion
+		dataType: double
+		lineageTag: bcc9929e-1890-4479-9b4c-160b3b74f6b0
+		summarizeBy: sum
+		sourceColumn: prev_year_hetzion
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column hetzion_change_percentage
+		dataType: double
+		lineageTag: 414094db-15b5-4ebe-acef-f8b50393e234
+		summarizeBy: sum
+		sourceColumn: hetzion_change_percentage
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column more_than_30_deals
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 94d27d15-9282-49fa-800c-03085e7d10f2
+		summarizeBy: none
+		sourceColumn: more_than_30_deals
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'public price_growth_by_city_year' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost", "real_estate"),
+				    public_price_growth_by_city_year = Source{[Schema="public",Item="price_growth_by_city_year"]}[Data]
+				in
+				    public_price_growth_by_city_year
+
+	annotation PBI_ResultType = Table
+

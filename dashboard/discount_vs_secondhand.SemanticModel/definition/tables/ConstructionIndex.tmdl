@@ -1,0 +1,33 @@
+table ConstructionIndex
+	lineageTag: 1b275e48-3878-40c8-ab61-e643187e80a6
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: 819c72bf-c9b0-4956-9234-311527a82f28
+		summarizeBy: none
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	column avg_index
+		dataType: double
+		lineageTag: 65aac1c3-df9a-4b6c-958f-13aafb6e3176
+		summarizeBy: none
+		sourceColumn: avg_index
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'public construction_index_by_year' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost", "real_estate"),
+				    public_construction_index_by_year = Source{[Schema="public",Item="construction_index_by_year"]}[Data]
+				in
+				    public_construction_index_by_year
+
+	annotation PBI_ResultType = Table
+

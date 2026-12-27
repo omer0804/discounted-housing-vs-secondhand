@@ -1,0 +1,40 @@
+// Finding 1: same-city comparison by discount (scenario 1 = 29%, 2 = 21%), starting rent and wait.
+// parts_error: largest difference between the sum of the waterfall parts and the gap (expected: below 0.000001).
+// Expected: tests/results/02_same_city_scenarios_2026-12-27.csv
+EVALUATE
+GENERATE (
+    CROSSJOIN (
+        SELECTCOLUMNS ( { 1, 2 }, "scenario", [Value] ),
+        SELECTCOLUMNS ( { 4500, 6500 }, "rent", [Value] ),
+        SELECTCOLUMNS ( GENERATESERIES ( 1, 6, 1 ), "w", [Value] )
+    ),
+    VAR s = [scenario]
+    VAR r = [rent]
+    VAR w = [w]
+    VAR t =
+        CALCULATETABLE (
+            ADDCOLUMNS (
+                SUMMARIZE ( Projects, Projects[city], Projects[lottery_year] ),
+                "a", [NW A],
+                "b", [NW B],
+                "parts", SUMX ( VALUES ( GapParts[Part] ), [Gap Part] )
+            ),
+            TREATAS ( { s }, DiscountScenario[ScenarioOrder] ),
+            TREATAS ( { r }, Rent[Rent] ),
+            TREATAS ( { w }, WaitAxis[Wait Years] ),
+            TREATAS ( { 9000 }, MonthlyPayment[MonthlyPayment] ),
+            TREATAS ( { 1 }, RentGrowth[LevelOrder] ),
+            TREATAS ( { 400000 }, Equity[Equity] ),
+            TREATAS ( { 100 }, AptSize[AptSize] )
+        )
+    VAR both = FILTER ( t, NOT ISBLANK ( [a] ) && NOT ISBLANK ( [b] ) )
+    RETURN
+        ROW (
+            "a_passes", COUNTROWS ( FILTER ( t, NOT ISBLANK ( [a] ) ) ),
+            "both_pass", COUNTROWS ( both ),
+            "waiting_ahead", COUNTROWS ( FILTER ( both, [a] > [b] ) ) + 0,
+            "median_gap", ROUND ( MEDIANX ( both, [a] - [b] ), 0 ),
+            "parts_error", MAXX ( both, ABS ( [parts] - ( [a] - [b] ) ) )
+        )
+)
+ORDER BY [scenario], [rent], [w]

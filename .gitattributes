@@ -1,0 +1,3 @@
+# Include the analytical SQL and exclude report-generation tooling from language statistics.
+*.sql linguist-detectable
+dashboard/build_report.ps1 -linguist-detectable

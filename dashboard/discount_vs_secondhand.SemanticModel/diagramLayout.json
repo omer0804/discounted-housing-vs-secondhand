@@ -1,0 +1,256 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 2948,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 1320,
+            "y": 134.99755859375
+          },
+          "nodeIndex": "Equity",
+          "nodeLineageTag": "0da00e46-c9f8-4b3e-b7b2-c41f788334c1",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1554,
+            "y": 134.24755859375
+          },
+          "nodeIndex": "MonthlyPayment",
+          "nodeLineageTag": "37a7f042-2257-457f-90bf-81844cb15d96",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1788,
+            "y": 133.12255859375
+          },
+          "nodeIndex": "Rent",
+          "nodeLineageTag": "3b79beaf-c15a-48fc-89ec-970ed4c65584",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2022,
+            "y": 131.43505859375
+          },
+          "nodeIndex": "WaitYears",
+          "nodeLineageTag": "29e0186e-f083-40ba-b2b3-2c514a7c721c",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2256,
+            "y": 128.90380859375
+          },
+          "nodeIndex": "Discount",
+          "nodeLineageTag": "e96e01fe-4206-4ad8-9325-e93ebacede19",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2490,
+            "y": 125.10693359375
+          },
+          "nodeIndex": "AptSize",
+          "nodeLineageTag": "8117cc05-ff97-4a53-81fa-bd3051688844",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2724,
+            "y": 167.41162109375
+          },
+          "nodeIndex": "RentGrowth",
+          "nodeLineageTag": "8693e938-c2aa-45a8-9c82-0a5a21f84cf6",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1086,
+            "y": 183.49755859375
+          },
+          "nodeIndex": "ConstructionIndex",
+          "nodeLineageTag": "1b275e48-3878-40c8-ab61-e643187e80a6",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 86.49755859375
+          },
+          "nodeIndex": "PriceGrowth",
+          "nodeLineageTag": "ac8d9acd-3fb4-432a-b42d-b1f78e631f85",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 568,
+            "y": 110.49755859375
+          },
+          "nodeIndex": "Projects",
+          "nodeLineageTag": "e7406459-0177-4c11-b7a8-9e4cb3cb9dcb",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 334,
+            "y": 146.49755859375
+          },
+          "nodeIndex": "Rates",
+          "nodeLineageTag": "9d1d4d91-75ae-44ba-8c09-e39c0ee09f13",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 852,
+            "y": 124.49755859375
+          },
+          "nodeIndex": "TaxBrackets",
+          "nodeLineageTag": "9a970631-e437-4d40-84b3-8cffe89b3a25",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2958,
+            "y": 158.86865234375
+          },
+          "nodeIndex": "DiscountScenario",
+          "nodeLineageTag": "34b734d1-a55b-436d-a88d-733bcc3db681",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3242,
+            "y": 122.86865234375
+          },
+          "nodeIndex": "WaitAxis",
+          "nodeLineageTag": "b8b83f6c-b337-41fe-a1c1-b18b5d317736",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3476,
+            "y": 110.05419921875
+          },
+          "nodeIndex": "SecondHandCity",
+          "nodeLineageTag": "604377fb-4252-4a80-bd8f-4e92d6ead580",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3710,
+            "y": 114.83251953125
+          },
+          "nodeIndex": "CityCoords",
+          "nodeLineageTag": "f48b4e6a-8f99-417d-8472-df1613e3eb15",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3994,
+            "y": 90.83251953125
+          },
+          "nodeIndex": "HomeCity",
+          "nodeLineageTag": "5ef76808-cf4c-41cb-8571-12cefb95a1f6",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 4278,
+            "y": 90.83251953125
+          },
+          "nodeIndex": "Radius",
+          "nodeLineageTag": "30e79fdc-1fb1-42b0-a2f9-5204f4d180d8",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

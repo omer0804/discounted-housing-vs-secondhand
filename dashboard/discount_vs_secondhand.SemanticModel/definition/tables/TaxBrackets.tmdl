@@ -1,0 +1,108 @@
+table TaxBrackets
+	lineageTag: 9a970631-e437-4d40-84b3-8cffe89b3a25
+
+	column valid_from
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: d674d444-0083-41c4-aebe-31bb6cd3bdaf
+		summarizeBy: none
+		sourceColumn: valid_from
+
+		variation Variation
+			isDefault
+			relationship: bec0738e-1912-4878-a618-9eeca859d159
+			defaultHierarchy: LocalDateTable_f402076b-9079-4c3f-a5ff-aad5d4ea7074.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column valid_to
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: ac8df454-a866-4ada-9c30-1696709abee3
+		summarizeBy: none
+		sourceColumn: valid_to
+
+		variation Variation
+			isDefault
+			relationship: db5c1a1a-66e2-43f9-9a11-8309a4930992
+			defaultHierarchy: LocalDateTable_29033966-6525-4683-a40f-a4c356755159.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column bracket_from_nis
+		dataType: double
+		lineageTag: 9c369472-c25b-4d9a-bb45-47d3c1d55c1e
+		summarizeBy: sum
+		sourceColumn: bracket_from_nis
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column bracket_to_nis
+		dataType: double
+		lineageTag: e808259c-ad9a-4ba3-a054-5cc85becb649
+		summarizeBy: sum
+		sourceColumn: bracket_to_nis
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column rate_pct
+		dataType: double
+		lineageTag: 7a66d9c6-d3ba-4471-8789-406664595ee3
+		summarizeBy: sum
+		sourceColumn: rate_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column buyer_type
+		dataType: string
+		lineageTag: ea7f06c2-f6d1-4ae2-9905-be6f6cb01cfa
+		summarizeBy: none
+		sourceColumn: buyer_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_url
+		dataType: string
+		lineageTag: e4c6a5d2-5ea1-468e-a7c2-a939a22b9635
+		summarizeBy: none
+		sourceColumn: source_url
+
+		annotation SummarizationSetBy = Automatic
+
+	column collected_at
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: e9aff917-87a3-4123-bd44-a765a020db7e
+		summarizeBy: none
+		sourceColumn: collected_at
+
+		variation Variation
+			isDefault
+			relationship: 40f9bbc7-4620-4ad8-a82f-bf35ebfbb558
+			defaultHierarchy: LocalDateTable_6fcda4bd-3ba2-49d9-b758-cbb8a3f057e3.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition 'public purchase_tax_brackets' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost", "real_estate"),
+				    public_purchase_tax_brackets = Source{[Schema="public",Item="purchase_tax_brackets"]}[Data]
+				in
+				    public_purchase_tax_brackets
+
+	annotation PBI_ResultType = Table
+

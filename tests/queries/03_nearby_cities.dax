@@ -1,0 +1,50 @@
+// Finding 2: resale homes within 30 km of the lottery city, 4-year wait, starting rent 4,500, 29% discount.
+// One row per lottery group and resale city that is ahead, plus the number of groups compared (27) and
+// the number with at least one nearby city ahead (7).
+// Expected: the positive rows of tests/results/03_nearby_cities_2026-12-27.csv (the file lists every comparable city)
+EVALUATE
+CALCULATETABLE (
+    VAR base =
+        FILTER (
+            ADDCOLUMNS ( SUMMARIZE ( Projects, Projects[city], Projects[lottery_year] ), "a", [NW A], "b", [NW B] ),
+            NOT ISBLANK ( [a] ) && NOT ISBLANK ( [b] )
+        )
+    VAR t =
+        GENERATE (
+            base,
+            VAR c = Projects[city]
+            RETURN
+                SELECTCOLUMNS (
+                    FILTER (
+                        ADDCOLUMNS ( FILTER ( ALL ( SecondHandCity[SH City] ), SecondHandCity[SH City] <> c ), "adv", [Cross Gap], "km", [Distance km] ),
+                        NOT ISBLANK ( [adv] )
+                    ),
+                    "resale_city", SecondHandCity[SH City],
+                    "adv", [adv],
+                    "km", [km]
+                )
+        )
+    VAR g = GROUPBY ( t, Projects[city], Projects[lottery_year], "best", MAXX ( CURRENTGROUP (), [adv] ) )
+    RETURN
+        ADDCOLUMNS (
+            SELECTCOLUMNS (
+                FILTER ( t, [adv] > 0 ),
+                "lottery_city", Projects[city],
+                "lottery_year", Projects[lottery_year],
+                "resale_city", [resale_city],
+                "km", ROUND ( [km], 1 ),
+                "advantage", ROUND ( [adv], 0 )
+            ),
+            "groups_compared", COUNTROWS ( g ),
+            "groups_resale_ahead", COUNTROWS ( FILTER ( g, [best] > 0 ) )
+        ),
+    TREATAS ( { 1 }, DiscountScenario[ScenarioOrder] ),
+    TREATAS ( { 4500 }, Rent[Rent] ),
+    TREATAS ( { 4 }, WaitAxis[Wait Years] ),
+    TREATAS ( { 30 }, Radius[Value] ),
+    TREATAS ( { 9000 }, MonthlyPayment[MonthlyPayment] ),
+    TREATAS ( { 1 }, RentGrowth[LevelOrder] ),
+    TREATAS ( { 400000 }, Equity[Equity] ),
+    TREATAS ( { 100 }, AptSize[AptSize] )
+)
+ORDER BY [lottery_city], [lottery_year], [advantage] DESC

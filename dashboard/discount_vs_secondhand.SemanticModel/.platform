@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "discount_vs_secondhand"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "c9b24953-9bc0-4121-8cd1-58738b3a3c24"
+  }
+}

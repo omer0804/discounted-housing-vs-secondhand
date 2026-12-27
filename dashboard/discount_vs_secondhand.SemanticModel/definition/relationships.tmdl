@@ -1,0 +1,40 @@
+relationship f36d60f2-2c54-4d93-ba76-77e455ae81de
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Projects.lottery_date
+	toColumn: LocalDateTable_49be7c5a-a75f-4071-9170-0d28f44395ad.Date
+
+relationship 94493f7d-80eb-4419-9393-9dc6ae8fa842
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Projects.price_base_date
+	toColumn: LocalDateTable_cee49446-756e-4348-82ec-ca69bcf740bc.Date
+
+relationship bec0738e-1912-4878-a618-9eeca859d159
+	joinOnDateBehavior: datePartOnly
+	fromColumn: TaxBrackets.valid_from
+	toColumn: LocalDateTable_f402076b-9079-4c3f-a5ff-aad5d4ea7074.Date
+
+relationship db5c1a1a-66e2-43f9-9a11-8309a4930992
+	joinOnDateBehavior: datePartOnly
+	fromColumn: TaxBrackets.valid_to
+	toColumn: LocalDateTable_29033966-6525-4683-a40f-a4c356755159.Date
+
+relationship 40f9bbc7-4620-4ad8-a82f-bf35ebfbb558
+	joinOnDateBehavior: datePartOnly
+	fromColumn: TaxBrackets.collected_at
+	toColumn: LocalDateTable_6fcda4bd-3ba2-49d9-b758-cbb8a3f057e3.Date
+
+relationship AutoDetected_aa29c6fb-6a09-4816-ad90-502603bb8e21
+	fromColumn: PriceGrowth.year
+	toColumn: Rates.year
+
+relationship AutoDetected_20a02930-781d-4ebd-8e2c-74bd35465649
+	fromColumn: PriceGrowth.year
+	toColumn: ConstructionIndex.year
+
+relationship AutoDetected_24b474c3-c280-40d0-824e-8147e59f2249
+	isActive: false
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: Rates.year
+	toColumn: ConstructionIndex.year
+

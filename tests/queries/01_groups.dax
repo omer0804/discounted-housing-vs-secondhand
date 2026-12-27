@@ -1,0 +1,25 @@
+// Net worth of both paths for every city, lottery year and wait with price data (373 rows).
+// Default dashboard profile: equity 400,000, budget 6,000, rent 4,500 growing 4% a year, 100 sqm, 29% discount.
+// Expected: tests/baseline_default_profile_2026-12-27.csv
+// README profile: change the budget to 9000, RentGrowth to { 1 } (2%), and the rent to 4500 or 6500.
+// Expected: tests/results/01_groups_readme_rent_4500_2026-12-27.csv and 01_groups_readme_rent_6500_2026-12-27.csv
+EVALUATE
+CALCULATETABLE (
+    FILTER (
+        ADDCOLUMNS (
+            CROSSJOIN ( SUMMARIZE ( Projects, Projects[city], Projects[lottery_year] ), VALUES ( WaitAxis[Wait Years] ) ),
+            "nw_a", [NW A],
+            "nw_b", [NW B],
+            "gap", [Gap A minus B],
+            "ok", [Data OK]
+        ),
+        [ok]
+    ),
+    TREATAS ( { 1 }, DiscountScenario[ScenarioOrder] ),
+    TREATAS ( { 400000 }, Equity[Equity] ),
+    TREATAS ( { 6000 }, MonthlyPayment[MonthlyPayment] ),
+    TREATAS ( { 4500 }, Rent[Rent] ),
+    TREATAS ( { 2 }, RentGrowth[LevelOrder] ),
+    TREATAS ( { 100 }, AptSize[AptSize] )
+)
+ORDER BY Projects[city], Projects[lottery_year], WaitAxis[Wait Years]

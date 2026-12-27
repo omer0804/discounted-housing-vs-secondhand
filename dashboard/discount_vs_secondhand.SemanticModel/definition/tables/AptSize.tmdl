@@ -1,0 +1,26 @@
+table AptSize
+	lineageTag: 8117cc05-ff97-4a53-81fa-bd3051688844
+
+	measure 'AptSize Value' = SELECTEDVALUE('AptSize'[AptSize], 100)
+		formatString: 0
+		lineageTag: 74f1bd9d-73c6-424c-b6f7-f459f4c394bd
+
+	column AptSize
+		formatString: 0
+		lineageTag: f28f28cd-5fa8-43ab-b1da-debb4593ac7c
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+	partition AptSize = calculated
+		mode: import
+		source = GENERATESERIES(60, 140, 5)
+
+	annotation PBI_Id = 1df7a25ef52347878a8e417ea80f818f
+

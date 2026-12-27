@@ -1,0 +1,33 @@
+table Rates
+	lineageTag: 9d1d4d91-75ae-44ba-8c09-e39c0ee09f13
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: 705ce882-387d-425a-93e3-f7d1c3da5df7
+		summarizeBy: none
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	column average_rate
+		dataType: double
+		lineageTag: c0d3190f-4106-4a27-8feb-f6d33702f804
+		summarizeBy: none
+		sourceColumn: average_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'public annual_rates' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost", "real_estate"),
+				    public_annual_rates = Source{[Schema="public",Item="annual_rates"]}[Data]
+				in
+				    public_annual_rates
+
+	annotation PBI_ResultType = Table
+

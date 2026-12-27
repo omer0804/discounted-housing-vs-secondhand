@@ -1,0 +1,40 @@
+// Financing check by budget and wait: starting rent 4,500, rent growth 4% at a 6,000 budget and 2% at 9,000.
+// The resale loan is recalculated here (price + purchase tax - equity) and compared with the 75% limit.
+// above_75_that_pass must be 0.
+// Expected: tests/results/05_financing_check_2026-12-27.csv
+EVALUATE
+GENERATE (
+    CROSSJOIN ( SELECTCOLUMNS ( { 6000, 9000 }, "budget", [Value] ), SELECTCOLUMNS ( GENERATESERIES ( 1, 7, 1 ), "w", [Value] ) ),
+    VAR M = [budget]
+    VAR w = [w]
+    VAR lv = IF ( M = 6000, 2, 1 )
+    VAR t =
+        CALCULATETABLE (
+            FILTER (
+                ADDCOLUMNS (
+                    SUMMARIZE ( Projects, Projects[city], Projects[lottery_year] ),
+                    "ok", [Data OK], "price_b", [V0 B], "tax_b", [Tax B], "nw_a", [NW A], "nw_b", [NW B]
+                ),
+                [ok]
+            ),
+            TREATAS ( { 1 }, DiscountScenario[ScenarioOrder] ),
+            TREATAS ( { 4500 }, Rent[Rent] ),
+            TREATAS ( { w }, WaitAxis[Wait Years] ),
+            TREATAS ( { M }, MonthlyPayment[MonthlyPayment] ),
+            TREATAS ( { lv }, RentGrowth[LevelOrder] ),
+            TREATAS ( { 400000 }, Equity[Equity] ),
+            TREATAS ( { 100 }, AptSize[AptSize] )
+        )
+    VAR u = ADDCOLUMNS ( t, "ltv", DIVIDE ( MAX ( 0, [price_b] + [tax_b] - 400000 ), [price_b] ) )
+    RETURN
+        ROW (
+            "groups_with_data", COUNTROWS ( u ),
+            "resale_passes", COUNTROWS ( FILTER ( u, NOT ISBLANK ( [nw_b] ) ) ) + 0,
+            "max_loan_to_value_of_passing", ROUND ( MAXX ( FILTER ( u, NOT ISBLANK ( [nw_b] ) ), [ltv] ), 4 ),
+            "above_75_that_pass", COUNTROWS ( FILTER ( u, [ltv] > 0.75 && NOT ISBLANK ( [nw_b] ) ) ) + 0,
+            "fails_loan_to_value", COUNTROWS ( FILTER ( u, [ltv] > 0.75 ) ) + 0,
+            "fails_monthly_payment_only", COUNTROWS ( FILTER ( u, [ltv] <= 0.75 && ISBLANK ( [nw_b] ) ) ) + 0,
+            "discounted_passes", COUNTROWS ( FILTER ( u, NOT ISBLANK ( [nw_a] ) ) ) + 0
+        )
+)
+ORDER BY [budget], [w]

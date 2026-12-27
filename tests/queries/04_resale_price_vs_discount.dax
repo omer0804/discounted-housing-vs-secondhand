@@ -1,0 +1,30 @@
+// The discount must not change the resale purchase price.
+// Runs every custom discount from 10% to 50% for all 67 groups. largest_change_in_resale_price must be 0, while the
+// value of the discounted home must change.
+// Expected: tests/results/04_resale_price_vs_discount_2026-12-27.csv
+EVALUATE
+VAR disc = SELECTCOLUMNS ( GENERATESERIES ( 10, 50, 1 ), "d", [Value] / 100 )
+VAR t =
+    ADDCOLUMNS (
+        CROSSJOIN ( SUMMARIZE ( Projects, Projects[city], Projects[lottery_year] ), disc ),
+        "price_b", VAR x = [d] RETURN CALCULATE ( [V0 B], TREATAS ( { 4 }, DiscountScenario[ScenarioOrder] ), TREATAS ( { x }, Discount[Discount] ) ),
+        "value_a", VAR x = [d] RETURN CALCULATE ( [V0], TREATAS ( { 4 }, DiscountScenario[ScenarioOrder] ), TREATAS ( { x }, Discount[Discount] ) )
+    )
+VAR g =
+    GROUPBY (
+        t,
+        Projects[city],
+        Projects[lottery_year],
+        "b_min", MINX ( CURRENTGROUP (), [price_b] ),
+        "b_max", MAXX ( CURRENTGROUP (), [price_b] ),
+        "a_min", MINX ( CURRENTGROUP (), [value_a] ),
+        "a_max", MAXX ( CURRENTGROUP (), [value_a] )
+    )
+RETURN
+    ROW (
+        "groups", COUNTROWS ( g ),
+        "discount_values", COUNTROWS ( disc ),
+        "pairs", COUNTROWS ( t ),
+        "largest_change_in_resale_price", MAXX ( g, [b_max] - [b_min] ),
+        "smallest_change_in_discounted_home_value", MINX ( g, [a_max] - [a_min] )
+    )
