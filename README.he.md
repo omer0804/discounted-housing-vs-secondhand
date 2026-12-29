@@ -8,6 +8,8 @@
 
 **Power Query · PostgreSQL · Power BI · DAX · Claude Code**
 
+**[לפתיחת הדשבורד האינטראקטיבי](https://omer0804.github.io/discounted-housing-vs-secondhand/demo/)** — ללא צורך בחשבון Power BI.
+
 ## רקע ומטרת הפרויקט
 
 מתי משתלם לחכות לדירה בהנחה, ומתי עדיף לקנות דירת יד שנייה מיד?
