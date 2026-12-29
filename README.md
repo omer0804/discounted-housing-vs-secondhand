@@ -6,6 +6,8 @@
 
 **Power Query · PostgreSQL · Power BI · DAX · Claude Code**
 
+**[Explore the interactive web dashboard](https://omer0804.github.io/discounted-housing-vs-secondhand/demo/)** — no Power BI login required.
+
 ## Research question
 
 How long is a below-market price worth waiting for? Winners of Israel’s *Mehir LaMishtaken* housing lottery can spend years paying rent while construction costs rise. Buying a resale apartment immediately gives them a place to live and a stake in the housing market from day one.
